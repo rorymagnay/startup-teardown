@@ -13,7 +13,7 @@ Ask Claude to "tear down" a company and you get one interactive page:
 
 > 📸 *Add a demo GIF here: rotate the 3D model, flip the runway simulator to benchmark-adjusted inputs.*
 >
-> 🔗 **Live demo:** `https://<your-username>.github.io/startup-teardown/` (enable GitHub Pages on the `docs/` folder)
+> 🔗 **Live demo:** `https://<rorymagnay>.github.io/startup-teardown/` (enable GitHub Pages on the `docs/` folder)
 
 ## Why it's different
 
@@ -28,7 +28,7 @@ Most AI company research reads confidently whether it's right or not. Startup Te
 
 **Claude Code**
 ```bash
-git clone https://github.com/<your-username>/startup-teardown.git
+git clone https://github.com/<rorymagnay>/startup-teardown.git
 cp -r startup-teardown/startup-teardown ~/.claude/skills/
 ```
 
