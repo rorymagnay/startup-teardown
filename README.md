@@ -11,9 +11,8 @@ Ask Claude to "tear down" a company and you get one interactive page:
 - a **runway and unit-economics simulator**, competitor table and **riskiest assumptions, each with a test you can run this month** for early-stage startups;
 - an **evidence-quality panel** showing what the analysis rests on and what couldn't be found.
 
-> 📸 *Add a demo GIF here: rotate the 3D model, flip the runway simulator to benchmark-adjusted inputs.*
 >
-> 🔗 **Live demo:** `https://<rorymagnay>.github.io/startup-teardown/` (enable GitHub Pages on the `docs/` folder)
+> 🔗 **Live demo:** https://rorymagnay.github.io/startup-teardown/ 
 
 ## Why it's different
 
