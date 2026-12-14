@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "key": "vinted",
+  "name": "Vinted",
+  "mode": "established",
+  "switchLabel": "Private, profitable",
+  "researched": "14 Dec 2026",
+  "currency": "€",
+  "lede": "A second-hand marketplace where sellers list for free and buyers pay a protection fee. It grew transaction volume 47% in 2025 while staying profitable, and is now building its own shipping and payments. The question is whether it can repeat Europe in the US.",
+  "stamp": {
+    "title": "Vinted Group",
+    "body": "Private. Founded 2008, Vilnius. 2,200+ staff, 26 markets. Researched 14 Dec 2026."
+  },
+  "note": null,
+  "sources": {
+    "vr": {
+      "name": "Vinted 2025 results via Post & Parcel",
+      "date": "Apr 2026",
+      "url": "https://postandparcel.info/?p=161658",
+      "what": "GMV, revenue, EBITDA, profit, FCF, 2024 comparatives"
+    },
+    "fu": {
+      "name": "FashionUnited",
+      "date": "Apr 2026",
+      "url": "https://fashionunited.uk/news/business/vinted-reaches-1-1-billion-euros-in-revenue-for-2025-accepting-a-strategic-drop-in-profits/2026040987347",
+      "what": "2025 results, categories"
+    },
+    "rg": {
+      "name": "Retail Gazette",
+      "date": "Apr 2026",
+      "url": "https://www.retailgazette.co.uk/blog/2026/04/vinted-confirms-38-growth-yoy-as-reselling-market-booms/",
+      "what": "Vinted Go markets, US launch"
+    },
+    "hl": {
+      "name": "Sharecast via Hargreaves Lansdown",
+      "date": "Apr 2026",
+      "url": "https://www.hl.co.uk/shares/stock-market-news/company--news/vinted-reports-strong-revenue-growth,-profits-decline",
+      "what": "Buyer protection fee range"
+    },
+    "dr": {
+      "name": "Dealroom",
+      "date": "Apr 2026",
+      "url": "https://dealroom.co/news/127284-vinted-hits-1-1b-revenue-and-sets-sights-on-the-us/",
+      "what": "Revenue history, first profit year"
+    },
+    "sec": {
+      "name": "Vinted newsroom",
+      "date": "27 Apr 2026",
+      "url": "https://company.vinted.com/newsroom/secondary-share-transaction-at-€8B equity valuation",
+      "what": "€880M secondary at €8B"
+    },
+    "tnw": {
+      "name": "The Next Web",
+      "date": "Apr 2026",
+      "url": "https://thenextweb.com/news/vinted-8-billion-valuation-secondary-share-sale",
+      "what": "October 2024 €5B secondary led by TPG"
+    },
+    "cb": {
+      "name": "Capital Brief",
+      "date": "Apr 2026",
+      "url": "https://www.capitalbrief.com/briefing/vinted-valued-at-eur8b-in-eqt-led-share-sale-e1ce1766-8710-45c5-b65e-5bc777673eac/",
+      "what": "No new capital raised; investor list"
+    },
+    "dr2": {
+      "name": "Dealroom",
+      "date": "Apr 2026",
+      "url": "https://dealroom.co/news/127906-vinted-completes-880m-secondary-share-sale-at-8b-valuation/",
+      "what": "US launch described as a test"
+    },
+    "otpp": {
+      "name": "Ontario Teachers’",
+      "date": "2026",
+      "url": "https://otpp.com/en-ca/about-us/news-and-insights/2026/vinted-completes-secondary-share-transaction-reflecting-consistent-profitable-growth/",
+      "what": "Headcount"
+    },
+    "ebay": {
+      "name": "eBay FY2025 results",
+      "date": "Feb 2026",
+      "url": "https://finviz.com/news/314910/ebay-inc-reports-fourth-quarter-and-full-year-2025-results",
+      "what": "eBay revenue and GMV"
+    },
+    "ebdp": {
+      "name": "FashionUnited",
+      "date": "Feb 2026",
+      "url": "https://fashionunited.com/news/business/ebay-announces-strong-2025-results-and-definitive-agreement-to-acquire-depop/2026021970662",
+      "what": "eBay to acquire Depop"
+    }
+  },
+  "sheet": [
+    {
+      "title": "Valuation",
+      "subtitle": "secondary sales only",
+      "rows": [
+        {
+          "label": "Equity valuation",
+          "value": "€8B, Apr 2026",
+          "tag": "v",
+          "src": "sec"
+        },
+        {
+          "label": "Secondary sale size",
+          "value": "€880M",
+          "tag": "v",
+          "src": "sec"
+        },
+        {
+          "label": "New capital raised",
+          "value": "None",
+          "tag": "v",
+          "src": "cb"
+        },
+        {
+          "label": "Prior valuation",
+          "value": "€5B, Oct 2024",
+          "tag": "v",
+          "src": "tnw"
+        },
+        {
+          "label": "Value ÷ 2025 revenue",
+          "value": "7.3×",
+          "tag": "v",
+          "src": [
+            "sec",
+            "vr"
+          ]
+        },
+        {
+          "label": "Lead buyers",
+          "value": "EQT, Schroders, TVG",
+          "tag": "v",
+          "src": "sec"
+        }
+      ]
+    },
+    {
+      "title": "2025 financials",
+      "subtitle": "company-reported",
+      "rows": [
+        {
+          "label": "Gross merchandise value",
+          "value": "€10.8B, +47%",
+          "tag": "v",
+          "src": "vr"
+        },
+        {
+          "label": "Revenue",
+          "value": "€1.1B, +38%",
+          "tag": "v",
+          "src": "vr"
+        },
+        {
+          "label": "Adjusted EBITDA",
+          "value": "€151M, −5%",
+          "tag": "v",
+          "src": "vr"
+        },
+        {
+          "label": "Net profit",
+          "value": "€62M, −19%",
+          "tag": "v",
+          "src": "vr"
+        },
+        {
+          "label": "Free cash flow",
+          "value": "€137M, +36%",
+          "tag": "v",
+          "src": "vr"
+        },
+        {
+          "label": "Revenue ÷ GMV",
+          "value": "~10%",
+          "tag": "a"
+        }
+      ]
+    },
+    {
+      "title": "Reach",
+      "subtitle": "as of 2026",
+      "rows": [
+        {
+          "label": "Markets",
+          "value": "26",
+          "tag": "v",
+          "src": "sec"
+        },
+        {
+          "label": "Staff",
+          "value": "2,200+",
+          "tag": "v",
+          "src": "otpp"
+        },
+        {
+          "label": "Vinted Go carrier markets",
+          "value": "5",
+          "tag": "v",
+          "src": "rg"
+        },
+        {
+          "label": "US relaunch",
+          "value": "Jan 2026, a test",
+          "tag": "v",
+          "src": [
+            "rg",
+            "dr2"
+          ]
+        },
+        {
+          "label": "Buyer protection fee",
+          "value": "~3% to 8% of price",
+          "tag": "u",
+          "src": "hl"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Members",
+      "kind": "customers",
+      "status": "built",
+      "role": "Millions of people who both buy and sell, mostly women’s and children’s clothing.",
+      "callout": "26 markets",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Women’s and children’s clothing remain the core of the marketplace and kept growing in 2025.",
+          "src": "fu"
+        },
+        {
+          "tag": "v",
+          "text": "Vinted launched in Latvia, Estonia and Slovenia in 2025 and relaunched in the US in January 2026, its first market outside Europe.",
+          "src": "rg"
+        },
+        {
+          "tag": "a",
+          "text": "Every member can be both buyer and seller, so supply grows with demand. That is why the marketplace keeps compounding without paying for inventory."
+        }
+      ]
+    },
+    {
+      "name": "Marketplace",
+      "kind": "marketplace",
+      "status": "built",
+      "role": "Free listing for sellers; buyers pay a protection fee on each purchase.",
+      "callout": "€10.8B GMV, +47%",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Gross merchandise value rose 47% to €10.8B in 2025, from €7.3B in 2024.",
+          "src": "vr"
+        },
+        {
+          "tag": "u",
+          "text": "Revenue comes mainly from buyer protection fees of roughly 3% to 8% of an item’s price, plus optional paid features for sellers.",
+          "src": "hl"
+        },
+        {
+          "tag": "a",
+          "text": "Revenue is about 10% of GMV, against about 14% at eBay. Vinted earns less per sale, which keeps it cheaper for buyers but leaves room to raise prices later."
+        }
+      ]
+    },
+    {
+      "name": "Shipping and payments",
+      "kind": "network",
+      "status": "progress",
+      "role": "Vinted Go (its own carrier) and Vinted Pay (wallet), which cut costs and lock in usage.",
+      "callout": "Vinted Go in 5 markets",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Vinted Go runs carrier services in Belgium, France, the Netherlands, Portugal and Spain, and opened a sortation centre in France in 2025.",
+          "src": "rg"
+        },
+        {
+          "tag": "v",
+          "text": "Vinted Pay’s wallet launched in 2025 and was one of the investments behind lower profit.",
+          "src": "vr"
+        },
+        {
+          "tag": "a",
+          "text": "Owning delivery makes cheap items worth selling, which widens the catalogue. It also turns a light marketplace into a heavier, lower-margin business."
+        }
+      ]
+    },
+    {
+      "name": "Expansion",
+      "kind": "funnel",
+      "status": "progress",
+      "role": "Growth from new countries and new categories, paid for with today’s profit.",
+      "callout": "Germany turned around",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Vinted says it turned around its performance in Germany in 2025 and invested more there at good returns.",
+          "src": "vr"
+        },
+        {
+          "tag": "v",
+          "text": "Categories are widening into electronics, homeware and sports goods.",
+          "src": [
+            "fu",
+            "vr"
+          ]
+        },
+        {
+          "tag": "v",
+          "text": "Management describes the US relaunch as more of a test than a full expansion.",
+          "src": "dr2"
+        },
+        {
+          "tag": "a",
+          "text": "The US has entrenched, well-funded rivals, and eBay is buying Depop. A slow, test-first approach limits losses but also limits upside in the valuation."
+        }
+      ]
+    },
+    {
+      "name": "Capital",
+      "kind": "capital",
+      "status": "built",
+      "role": "Self-funding and profitable; investors trade shares among themselves instead of funding losses.",
+      "callout": "€8B, no new money",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "An €880M secondary sale in April 2026 valued Vinted at €8B. The company raised no new capital.",
+          "src": [
+            "sec",
+            "cb"
+          ]
+        },
+        {
+          "tag": "v",
+          "text": "The previous secondary, in October 2024 and led by TPG, valued it at €5B.",
+          "src": "tnw"
+        },
+        {
+          "tag": "v",
+          "text": "Free cash flow grew 36% to €137M in 2025, even as net profit fell 19% to €62M.",
+          "src": "vr"
+        },
+        {
+          "tag": "v",
+          "text": "Revenue grew from €11M in 2017 to €1.1B in 2025.",
+          "src": "dr"
+        }
+      ]
+    }
+  ],
+  "returns": {
+    "title": "What has to be true at €8B",
+    "intro": "Returns for an investor who bought in the April 2026 secondary. Vinted raises no new money, so dilution comes only from employee shares.",
+    "baseRevenue": 1.1,
+    "baseYear": 2025,
+    "entryValue": 8,
+    "entryDate": 2026.32,
+    "presets": {
+      "bear": {
+        "growth": 15,
+        "exitYear": 2030,
+        "multiple": 3,
+        "dilution": 3
+      },
+      "base": {
+        "growth": 25,
+        "exitYear": 2031,
+        "multiple": 6,
+        "dilution": 3
+      },
+      "bull": {
+        "growth": 35,
+        "exitYear": 2031,
+        "multiple": 9,
+        "dilution": 2
+      }
+    },
+    "hints": {
+      "growth": "Revenue grew 38% in 2025.",
+      "exitYear": "An IPO or a later secondary.",
+      "multiple": "Entry was 7.3× 2025 revenue.",
+      "dilution": "Employee share awards."
+    },
+    "caveat": "Starts from 2025 revenue of €1.1B. Ignores the terms of secondary shares and currency. Illustrative, not a forecast.",
+    "labels": {
+      "dilution": "Dilution from employee shares"
+    }
+  },
+  "timeline": {
+    "title": "Revenue grew a hundredfold in eight years",
+    "intro": "Log scale. Valuation points are the two secondary sales.",
+    "unit": "B",
+    "valuation": [
+      {
+        "x": 2024.8,
+        "v": 5,
+        "label": "€5B"
+      },
+      {
+        "x": 2026.32,
+        "v": 8,
+        "label": "€8B"
+      }
+    ],
+    "revenue": [
+      {
+        "x": 2017.5,
+        "v": 0.011,
+        "label": "€11M"
+      },
+      {
+        "x": 2024.5,
+        "v": 0.813,
+        "label": "€813M"
+      },
+      {
+        "x": 2025.5,
+        "v": 1.1,
+        "label": "€1.1B"
+      }
+    ]
+  },
+  "cases": {
+    "bull": [
+      {
+        "title": "Fast growth with profit",
+        "text": "GMV grew 47% in 2025 and the company was profitable for a third year.",
+        "tag": "v"
+      },
+      {
+        "title": "Doesn’t need investors",
+        "text": "Both recent valuations came from secondary sales. No new capital means no forced dilution.",
+        "tag": "v"
+      },
+      {
+        "title": "Room to raise prices",
+        "text": "Revenue is about 10% of GMV against eBay’s 14%, leaving room to earn more per sale.",
+        "tag": "a"
+      }
+    ],
+    "bear": [
+      {
+        "title": "Margins are falling",
+        "text": "Adjusted EBITDA fell 5% while revenue grew 38%. Shipping and payments are lower-margin businesses.",
+        "tag": "v"
+      },
+      {
+        "title": "The US is unproven",
+        "text": "Management calls the US relaunch a test, and eBay is consolidating US resale by buying Depop.",
+        "tag": "v"
+      },
+      {
+        "title": "Fashion concentration",
+        "text": "Women’s and children’s clothing are still the core, so new categories must work for growth to last.",
+        "tag": "a"
+      }
+    ]
+  },
+  "gaps": [
+    "Number of members or active buyers: not disclosed.",
+    "Revenue split between buyer fees, seller features, Vinted Go and Vinted Pay.",
+    "US results since the January 2026 relaunch.",
+    "A dated eBay market cap, so no valuation comparables are shown."
+  ],
+  "comps": {
+    "title": "Cheaper per sale than eBay, growing six times faster",
+    "intro": "No dated eBay market cap was found, so this compares how each marketplace earns rather than how each is valued.",
+    "columns": [
+      {
+        "key": "gmv",
+        "label": "GMV, 2025"
+      },
+      {
+        "key": "take",
+        "label": "Revenue ÷ GMV"
+      }
+    ],
+    "rows": [
+      {
+        "name": "Vinted",
+        "sub": "C2C resale, private",
+        "value": 8,
+        "valueDate": "Apr 2026 secondary",
+        "revenue": 1.1,
+        "growth": "38%",
+        "margin": "~6% net",
+        "metrics": {
+          "gmv": "€10.8B",
+          "take": "~10%"
+        },
+        "focus": true,
+        "tag": "v",
+        "src": [
+          "sec",
+          "vr"
+        ]
+      },
+      {
+        "name": "eBay",
+        "sub": "Marketplace, NASDAQ: EBAY",
+        "currency": "$",
+        "revenue": 11.1,
+        "growth": "8%",
+        "margin": "n/a",
+        "note": "Buying Depop (agreed Feb 2026)",
+        "metrics": {
+          "gmv": "$79.6B",
+          "take": "~14%"
+        },
+        "tag": "v",
+        "src": [
+          "ebay",
+          "ebdp"
+        ]
+      }
+    ],
+    "analysis": "Vinted keeps about 10 cents of each euro traded against eBay’s 14. That gap is both its price advantage with buyers and its clearest lever for future revenue.",
+    "fine": "Revenue ÷ GMV is a calculation from each company’s reported figures. The companies define GMV slightly differently."
+  }
+}

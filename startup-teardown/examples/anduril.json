@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "key": "anduril",
+  "name": "Anduril",
+  "mode": "established",
+  "switchLabel": "Late-stage, private",
+  "researched": "14 Dec 2026",
+  "currency": "$",
+  "lede": "How a nine-year-old defence startup turns venture capital into factories, software and $2.2B of revenue, and what has to go right for an investor paying $61B.",
+  "stamp": {
+    "title": "Anduril Industries",
+    "body": "Private, Series H. Founded 2017, Costa Mesa. About 7,000 staff. Researched 14 Dec 2026."
+  },
+  "note": null,
+  "footer": "A prototype output of the Startup Teardown skill. Not investment advice. Private-company figures are unaudited and may be out of date; check the sources before relying on them.",
+  "sources": {
+    "tc": {
+      "name": "TechCrunch",
+      "date": "May 2026",
+      "url": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/",
+      "what": "Series H, valuation, total raised, 2025 revenue"
+    },
+    "bd": {
+      "name": "Breaking Defense",
+      "date": "Mar 2026",
+      "url": "https://breakingdefense.com/2026/03/as-fury-production-starts-anduril-pledging-a-different-production-approach-at-arsenal-1/",
+      "what": "Fury production start at Arsenal-1"
+    },
+    "lg": {
+      "name": "Lima Groupe",
+      "date": "Oct 2026",
+      "url": "https://www.limagroupe.com/en/blog/anduril-61-billion-autonomous-defence/",
+      "what": "Army framework contract, Fury selection, first Ohio-built Fury"
+    },
+    "idt": {
+      "name": "Inside Deep Tech",
+      "date": "Oct 2026",
+      "url": "https://www.insidedeeptech.com/anduril-industries-lattice-fury-arsenal-full-guide/",
+      "what": "Fury award, Arsenal-1 figures"
+    },
+    "mm": {
+      "name": "Manufacturing Mag",
+      "date": "Sep 2026",
+      "url": "https://www.manufacturingmag.com/article/anduril-arsenal-1-pickaway-county-out-hire-defense-primes-ohio",
+      "what": "Arsenal-1 financed ahead of a program of record"
+    },
+    "sac": {
+      "name": "Sacra",
+      "date": "2026",
+      "url": "https://sacra.com/c/anduril/",
+      "what": "2026 revenue projection, operating-loss estimate"
+    },
+    "ao": {
+      "name": "Aviation Outlook",
+      "date": "Oct 2026",
+      "url": "https://www.aviationoutlook.com/p/anduril-company-analysis-outlook-report",
+      "what": "Other ceilings, Arsenal-2, export approvals, CCA targets"
+    },
+    "tmb": {
+      "name": "Tech Market Briefs",
+      "date": "Jul 2026",
+      "url": "https://techmarketbriefs.com/pre-ipo/anduril/",
+      "what": "IVAS transfer, contract list"
+    },
+    "ok": {
+      "name": "Okara",
+      "date": "Nov 2026",
+      "url": "https://okara.ai/blog/anduril-revenue-growth",
+      "what": "Valuation history, reported $100B talks, 2023 to 2025 revenue"
+    },
+    "ipo": {
+      "name": "IPO Club",
+      "date": "Oct 2026",
+      "url": "https://www.ipo.club/deals/anduril",
+      "what": "Secondary-market indication"
+    },
+    "wp": {
+      "name": "Wikipedia",
+      "date": "2026",
+      "url": "https://en.wikipedia.org/wiki/Anduril_Industries",
+      "what": "Headcount, founding"
+    },
+    "pl": {
+      "name": "Palantir FY2025 results",
+      "date": "Feb 2026",
+      "url": "https://www.businesswire.com/news/home/20260201154946/en/",
+      "what": "Revenue, growth, operating income"
+    },
+    "plm": {
+      "name": "FAST Graphs",
+      "date": "11 Dec 2026",
+      "url": "https://www.fastgraphs.com/security/pltr",
+      "what": "Palantir market cap"
+    },
+    "lm": {
+      "name": "Lockheed Martin FY2025 results",
+      "date": "Jan 2026",
+      "url": "https://news.lockheedmartin.com/2026-01-29-Lockheed-Martin-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+      "what": "Sales, growth, operating profit"
+    },
+    "lmm": {
+      "name": "The Motley Fool",
+      "date": "4 Dec 2026",
+      "url": "https://www.fool.com/quote/NYSE/LMT",
+      "what": "Lockheed Martin market cap"
+    }
+  },
+  "sheet": [
+    {
+      "title": "Valuation and capital",
+      "subtitle": "as of Dec 2026",
+      "rows": [
+        {
+          "label": "Post-money valuation",
+          "value": "$61B",
+          "tag": "v",
+          "src": "tc"
+        },
+        {
+          "label": "Last round",
+          "value": "$5B Series H, May 2026",
+          "tag": "v",
+          "src": "tc"
+        },
+        {
+          "label": "Prior round",
+          "value": "$2.5B at $30.5B, Jun 2025",
+          "tag": "v",
+          "src": "tc"
+        },
+        {
+          "label": "Total raised",
+          "value": "$11B+",
+          "tag": "v",
+          "src": "tc"
+        },
+        {
+          "label": "Value ÷ 2025 revenue",
+          "value": "27.7×",
+          "tag": "v",
+          "src": "tc"
+        },
+        {
+          "label": "Secondary-implied value",
+          "value": "~$100B, Sep 2026",
+          "tag": "u",
+          "src": "ipo"
+        },
+        {
+          "label": "Leads, Series H",
+          "value": "Thrive, a16z",
+          "tag": "v",
+          "src": "tc"
+        }
+      ]
+    },
+    {
+      "title": "Operating",
+      "subtitle": "company-reported unless tagged",
+      "rows": [
+        {
+          "label": "2025 revenue",
+          "value": "$2.2B",
+          "tag": "v",
+          "src": "tc"
+        },
+        {
+          "label": "2024 revenue",
+          "value": "~$1B",
+          "tag": "v",
+          "src": "ok"
+        },
+        {
+          "label": "2023 revenue",
+          "value": "~$0.5B",
+          "tag": "u",
+          "src": "ok"
+        },
+        {
+          "label": "2025 growth",
+          "value": ">100%",
+          "tag": "v",
+          "src": "tc"
+        },
+        {
+          "label": "2026 revenue projection",
+          "value": "~$4.3B",
+          "tag": "u",
+          "src": "sac"
+        },
+        {
+          "label": "2026 operating loss",
+          "value": "~$1.2B",
+          "tag": "u",
+          "src": "sac"
+        },
+        {
+          "label": "Employees",
+          "value": "~7,000",
+          "tag": "v",
+          "src": "wp"
+        }
+      ]
+    },
+    {
+      "title": "Contracts",
+      "subtitle": "ceilings, not committed spend",
+      "rows": [
+        {
+          "label": "Army enterprise ceiling",
+          "value": "$20B over 10 yrs",
+          "tag": "v",
+          "src": "lg"
+        },
+        {
+          "label": "Orders consolidated",
+          "value": "~120",
+          "tag": "v",
+          "src": "lg"
+        },
+        {
+          "label": "IVAS programme",
+          "value": "$22B",
+          "tag": "v",
+          "src": "tmb"
+        },
+        {
+          "label": "Fury production award",
+          "value": "17 Jun 2026",
+          "tag": "v",
+          "src": "idt"
+        },
+        {
+          "label": "First Fury lot",
+          "value": "Depends on FY27 budget",
+          "tag": "v",
+          "src": "lg"
+        },
+        {
+          "label": "Other reported ceilings",
+          "value": "$1.8B and $2.9B",
+          "tag": "u",
+          "src": "ao"
+        }
+      ]
+    },
+    {
+      "title": "Manufacturing",
+      "subtitle": "Arsenal programme",
+      "rows": [
+        {
+          "label": "Arsenal-1 investment",
+          "value": "~$1B",
+          "tag": "v",
+          "src": "idt"
+        },
+        {
+          "label": "Floor area",
+          "value": "5M sq ft",
+          "tag": "v",
+          "src": "idt"
+        },
+        {
+          "label": "Fury production start",
+          "value": "Mar 2026",
+          "tag": "v",
+          "src": "bd"
+        },
+        {
+          "label": "First Ohio-built Fury",
+          "value": "27 Jul 2026",
+          "tag": "v",
+          "src": "idt"
+        },
+        {
+          "label": "Rated Fury capacity",
+          "value": "Up to 150 a year",
+          "tag": "u",
+          "src": "idt"
+        },
+        {
+          "label": "Arsenal-2",
+          "value": "Planned, from 2030",
+          "tag": "u",
+          "src": "ao"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Customers",
+      "kind": "customers",
+      "status": "built",
+      "role": "Where the money comes from: governments buying defence systems, led by the US military.",
+      "callout": "$20B Army ceiling",
+      "facts": [
+        {
+          "tag": "a",
+          "text": "Almost all revenue comes from governments, so one buyer’s budget caps the whole business."
+        },
+        {
+          "tag": "v",
+          "text": "The Army merged about 120 separate orders into one 10-year agreement in March 2026, with a ceiling of up to $20B. A ceiling is a maximum, not committed spend.",
+          "src": "lg"
+        },
+        {
+          "tag": "v",
+          "text": "On 17 June 2026 the Air Force picked Fury for collaborative combat aircraft production, alongside General Atomics. The first lot depends on the 2027 budget.",
+          "src": "lg"
+        },
+        {
+          "tag": "v",
+          "text": "Took over the Army’s IVAS headset programme from Microsoft, approved in April 2025.",
+          "src": "tmb"
+        },
+        {
+          "tag": "u",
+          "text": "Other reported ceilings: a $1.8B command-and-control expansion and a $2.9B Navy submarine-components award, plus export approvals for Kuwait and Taiwan.",
+          "src": "ao"
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "kind": "products",
+      "status": "built",
+      "role": "What Anduril sells: finished autonomous systems rather than custom engineering projects.",
+      "callout": "Fury in production",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "The flagship is Fury (FQ-44A), an uncrewed aircraft built to fly alongside crewed jets.",
+          "src": "idt"
+        },
+        {
+          "tag": "v",
+          "text": "The range also covers interceptors, counter-drone systems, cruise missiles and undersea vehicles, all built to plug into Lattice.",
+          "src": "bd"
+        },
+        {
+          "tag": "a",
+          "text": "Anduril funds development itself and sells finished products, instead of billing R&D on cost-plus terms like legacy primes. More risk, in exchange for more margin."
+        }
+      ]
+    },
+    {
+      "name": "Lattice",
+      "kind": "software",
+      "status": "built",
+      "role": "The software layer that connects every sensor and product into one command-and-control system.",
+      "callout": "The connective layer",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "The Army’s $20B agreement centres on Lattice command-and-control software and counter-drone capability.",
+          "src": "lg"
+        },
+        {
+          "tag": "u",
+          "text": "Reported to lead the Army’s next-generation command-and-control programme.",
+          "src": "idt"
+        },
+        {
+          "tag": "a",
+          "text": "This is the moat. Each product sold entrenches Lattice, and Lattice makes the next product easier to buy. It is why investors pay more than a hardware multiple."
+        }
+      ]
+    },
+    {
+      "name": "Arsenal factories",
+      "kind": "factory",
+      "status": "built",
+      "role": "Owned, high-volume manufacturing, meant to build hardware faster and cheaper than incumbents.",
+      "callout": "$1B, 5M sq ft",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Arsenal-1 is a roughly $1B, 5-million-square-foot factory in Pickaway County, near Columbus, Ohio.",
+          "src": "idt"
+        },
+        {
+          "tag": "v",
+          "text": "Fury production began in March 2026, months ahead of the July plan. The first Ohio-built Fury rolled out in late July 2026.",
+          "src": "bd"
+        },
+        {
+          "tag": "u",
+          "text": "Rated for up to 150 Fury a year, with interceptor, cruise-missile and classified lines slated to join.",
+          "src": "idt"
+        },
+        {
+          "tag": "u",
+          "text": "Financed from Anduril’s own balance sheet before a signed program of record. A second factory, Arsenal-2, is planned in Baltimore County.",
+          "src": "mm"
+        },
+        {
+          "tag": "a",
+          "text": "The bet: volume lowers unit cost enough to undercut incumbents. It only pays off if orders arrive at scale."
+        }
+      ]
+    },
+    {
+      "name": "Capital",
+      "kind": "capital",
+      "status": "built",
+      "role": "The fuel: venture money that pays for factories and development years before contracts pay back.",
+      "callout": "$61B valuation",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Raised $5B at a $61B valuation in May 2026, led by Thrive Capital and Andreessen Horowitz. More than $11B raised in total.",
+          "src": "tc"
+        },
+        {
+          "tag": "v",
+          "text": "Valuation path: $14B (Aug 2024), $30.5B (Jun 2025), $61B (May 2026).",
+          "src": "ok"
+        },
+        {
+          "tag": "v",
+          "text": "2025 revenue was $2.2B, company-reported and unaudited, roughly double 2024.",
+          "src": "tc"
+        },
+        {
+          "tag": "u",
+          "text": "Sacra estimates a 2026 operating loss of about $1.2B against roughly $4.3B of projected revenue.",
+          "src": "sac"
+        },
+        {
+          "tag": "u",
+          "text": "Reuters reported talks at around $100B in July 2026. No round had been announced as of October.",
+          "src": "ok"
+        }
+      ]
+    }
+  ],
+  "comps": {
+    "title": "Priced between a prime and Palantir",
+    "intro": "Value divided by 2025 revenue, on the same basis for all three. Anduril’s figure is a private round price; the others are public market caps.",
+    "rows": [
+      {
+        "name": "Anduril",
+        "sub": "Private, Series H",
+        "value": 61,
+        "valueDate": "May 2026 round",
+        "revenue": 2.2,
+        "growth": ">100%",
+        "margin": "Loss-making",
+        "note": "2026 loss est. ~$1.2B",
+        "focus": true,
+        "src": "tc",
+        "tag": "u"
+      },
+      {
+        "name": "Palantir",
+        "sub": "Software, NASDAQ: PLTR",
+        "value": 433.3,
+        "valueDate": "11 Dec 2026",
+        "revenue": 4.475,
+        "growth": "56%",
+        "margin": "32%",
+        "src": [
+          "pl",
+          "plm"
+        ],
+        "tag": "v"
+      },
+      {
+        "name": "Lockheed Martin",
+        "sub": "Defence prime, NYSE: LMT",
+        "value": 144.9,
+        "valueDate": "4 Dec 2026",
+        "revenue": 75.048,
+        "growth": "6%",
+        "margin": "10%",
+        "src": [
+          "lm",
+          "lmm"
+        ],
+        "tag": "v"
+      }
+    ],
+    "analysis": "Investors pay about 15 times Lockheed’s multiple but under a third of Palantir’s. The price says Anduril is more than a hardware company but not yet proven as a software one. Lattice is the bridge between the two.",
+    "fine": "Public market caps move daily and are shown as of the date given. A post-money valuation is not a traded price and usually carries investor protections, so it overstates what common shares would fetch."
+  },
+  "returns": {
+    "title": "What has to be true for $61B",
+    "intro": "Returns for an investor buying in at the May 2026 round. Pick a scenario, then adjust each assumption.",
+    "baseRevenue": 2.2,
+    "baseYear": 2025,
+    "entryValue": 61,
+    "entryDate": 2026.37,
+    "projection": {
+      "value": 4.3,
+      "label": "~$4.3B projected"
+    },
+    "presets": {
+      "bear": {
+        "growth": 25,
+        "exitYear": 2031,
+        "multiple": 3,
+        "dilution": 25
+      },
+      "base": {
+        "growth": 45,
+        "exitYear": 2031,
+        "multiple": 8,
+        "dilution": 15
+      },
+      "bull": {
+        "growth": 60,
+        "exitYear": 2031,
+        "multiple": 12,
+        "dilution": 10
+      }
+    },
+    "hints": {
+      "growth": "Roughly doubled each year since 2023.",
+      "exitYear": "When the investor sells, for example at an IPO.",
+      "multiple": "Lockheed near 2×, Palantir near 97×.",
+      "dilution": "Share sold in later rounds."
+    },
+    "caveat": "Starts from 2025’s company-reported $2.2B and an entry in May 2026. Ignores preferences, fees and illiquidity. Scenarios are illustrative, not forecasts.",
+    "labels": {
+      "dilution": "Dilution before exit"
+    }
+  },
+  "timeline": {
+    "title": "The valuation ran ahead of revenue",
+    "intro": "Log scale, so equal steps mean equal multiples. Both lines climb steeply, but the gap between them widens.",
+    "unit": "B",
+    "valuation": [
+      {
+        "x": 2019.6,
+        "v": 1,
+        "label": "$1B"
+      },
+      {
+        "x": 2024.6,
+        "v": 14,
+        "label": "$14B"
+      },
+      {
+        "x": 2025.43,
+        "v": 30.5,
+        "label": "$30.5B"
+      },
+      {
+        "x": 2026.37,
+        "v": 61,
+        "label": "$61B"
+      }
+    ],
+    "revenue": [
+      {
+        "x": 2023.5,
+        "v": 0.5,
+        "label": "$0.5B"
+      },
+      {
+        "x": 2024.5,
+        "v": 1,
+        "label": "$1B"
+      },
+      {
+        "x": 2025.5,
+        "v": 2.2,
+        "label": "$2.2B"
+      }
+    ],
+    "projection": [
+      {
+        "x": 2026.5,
+        "v": 4.3,
+        "label": "~$4.3B"
+      }
+    ],
+    "annotation": {
+      "x": 2025.9,
+      "top": 52,
+      "bottom": 2.6,
+      "text": "27.7× revenue"
+    }
+  },
+  "cases": {
+    "title": "Bull case and bear case",
+    "intro": "The arguments an investment committee would weigh, each tagged by how firm the evidence is.",
+    "bull": [
+      {
+        "title": "Programme wins are landing",
+        "text": "Fury moved into Air Force production in June 2026, and the Army consolidated its orders into one 10-year vehicle.",
+        "tag": "v"
+      },
+      {
+        "title": "Growth has compounded",
+        "text": "Revenue went from about $0.5B in 2023 to $1B in 2024 to $2.2B in 2025.",
+        "tag": "v"
+      },
+      {
+        "title": "Capacity ahead of demand",
+        "text": "Arsenal-1 is rated for up to 150 Fury a year, and the Air Force is reported to target hundreds of these aircraft by the early 2030s.",
+        "tag": "u"
+      },
+      {
+        "title": "Software lock-in",
+        "text": "Once Lattice runs a military’s command and control, each additional product is easier to sell and harder to replace.",
+        "tag": "a"
+      }
+    ],
+    "bear": [
+      {
+        "title": "One customer, one budget",
+        "text": "Revenue rides on US defence appropriations. The first Fury lot still depends on the 2027 budget.",
+        "tag": "v"
+      },
+      {
+        "title": "Ceilings are not revenue",
+        "text": "The $20B Army agreement is a ten-year maximum, not committed money.",
+        "tag": "v"
+      },
+      {
+        "title": "Factories before orders",
+        "text": "Arsenal-1 was financed ahead of a program of record. If orders slip, the fixed costs stay.",
+        "tag": "u"
+      },
+      {
+        "title": "Heavy burn",
+        "text": "An estimated $1.2B operating loss in 2026 keeps the company dependent on capital markets.",
+        "tag": "u"
+      },
+      {
+        "title": "Priced for perfection",
+        "text": "27.7× revenue assumes software-like economics from a business that still mostly ships hardware.",
+        "tag": "a"
+      }
+    ]
+  },
+  "gaps": [
+    "Audited financials. 2025 revenue is company-reported and unaudited.",
+    "Gross margin and cash balance: not disclosed anywhere found.",
+    "Revenue split between software (Lattice) and hardware, which drives the right multiple.",
+    "Obligated value of the Army agreement, as opposed to its ceiling.",
+    "Terms of the Series H, such as liquidation preferences."
+  ]
+}

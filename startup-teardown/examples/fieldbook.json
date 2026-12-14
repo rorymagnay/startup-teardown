@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 1,
+  "key": "fieldbook",
+  "name": "Fieldbook",
+  "mode": "early",
+  "switchLabel": "Pre-launch example",
+  "researched": "14 Dec 2026",
+  "currency": "£",
+  "lede": "A pre-launch app that lets UK tradespeople keep their books by voice from the van and file the new quarterly tax updates automatically. What exists, what is only assumed, and what to test first.",
+  "stamp": {
+    "title": "Fieldbook (example)",
+    "body": "Pre-product, raising a £400k pre-seed. Two founders, Manchester. Teardown built from a founder interview plus web research, 14 Dec 2026."
+  },
+  "note": "Fieldbook is a made-up company, used to show how the skill handles a startup that does not exist yet. Its founder inputs are invented. The market, competitor and benchmark figures are real and sourced.",
+  "footer": "A prototype output of the Startup Teardown skill, for an invented example company. Not investment advice. Benchmarks are mostly US or cross-industry and are a starting point, not a substitute for the founder’s own data.",
+  "sources": {
+    "mtd": {
+      "name": "GOV.UK, first quarterly updates",
+      "date": "2026",
+      "url": "https://gov.uk/government/news/436000-sole-traders-and-landlords-make-their-tax-digital",
+      "what": "MTD live since April 2026, sign-ups, updates sent, thresholds"
+    },
+    "mtd864": {
+      "name": "GOV.UK, 864,000 face new rules",
+      "date": "Feb 2026",
+      "url": "https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months",
+      "what": "First-wave size, recognised software requirement"
+    },
+    "mtd20": {
+      "name": "GOV.UK, £20,000 threshold",
+      "date": "Mar 2026",
+      "url": "https://www.gov.uk/government/publications/making-tax-digital-for-income-tax-self-assessment-reducing-the-mandation-threshold-from-30000-to-20000-from-april-2028/reduction-of-the-mandation-threshold-from-30000-to-20000-from-april-2028",
+      "what": "April 2028 extension, about 970,000 more"
+    },
+    "litrg": {
+      "name": "LITRG",
+      "date": "2025",
+      "url": "https://www.litrg.org.uk/press-release/litrg-new-hmrc-figures-show-scale-mtd-challenge",
+      "what": "About 216,000 unrepresented in the first wave"
+    },
+    "bcis": {
+      "name": "BCIS, from ONS EMP14",
+      "date": "Q3 2026",
+      "url": "https://bcis.co.uk/news/latest-construction-workforce-figures/",
+      "what": "Self-employed construction workers"
+    },
+    "ctc": {
+      "name": "Compare the Cloud",
+      "date": "2026",
+      "url": "https://comparethecloud.net/articles/sage-50-vs-quickbooks-vs-freeagent-uk-sole-traders-self-assessment",
+      "what": "FreeAgent and QuickBooks prices"
+    },
+    "sb": {
+      "name": "Simply Business",
+      "date": "Apr 2026",
+      "url": "https://www.simplybusiness.co.uk/knowledge/business-tax/best-small-business-accounting-software-uk/",
+      "what": "Prices, Coconut CIS support, QuickFile, bank bundles"
+    },
+    "bs": {
+      "name": "ByteStart",
+      "date": "2026",
+      "url": "https://www.bytestart.co.uk/?p=845",
+      "what": "FreeAgent free with partner banks"
+    },
+    "fif": {
+      "name": "Freedom Isn’t Free",
+      "date": "2026",
+      "url": "https://freedomisntfree.co.uk/compare/accounting-software",
+      "what": "Coconut and QuickBooks entry prices"
+    },
+    "sx": {
+      "name": "ScaleXP, citing Optifai",
+      "date": "Apr 2026",
+      "url": "https://www.scalexp.com/saas-metrics-library/customer-churn.md",
+      "what": "SMB monthly logo churn about 4.2%"
+    },
+    "bm": {
+      "name": "Baremetrics",
+      "date": "Oct 2026",
+      "url": "https://baremetrics.com/blog/saas-financial-benchmarks-by-baremetrics",
+      "what": "3 to 5% good SMB churn; observed 5.8 to 8.4%"
+    },
+    "wf": {
+      "name": "We Are Founders",
+      "date": "Feb 2026",
+      "url": "https://www.wearefounders.uk/saas-churn-rates-and-customer-acquisition-costs-by-industry-2025-data/",
+      "what": "Small-business CAC range, low confidence"
+    },
+    "c1": {
+      "name": "Carta, State of Pre-Seed Q2 2026",
+      "date": "Aug 2026",
+      "url": "https://carta.com/data/state-of-pre-seed-q2-2026-full-report/",
+      "what": "Average pre-seed instrument $276k (US)"
+    },
+    "c2": {
+      "name": "Carta, the disappearing middle",
+      "date": "Mar 2026",
+      "url": "https://carta.com/data/disappearing-middle-pre-seed-market/",
+      "what": "35% of US pre-seed rounds under $250k"
+    },
+    "ss": {
+      "name": "SaaStr on Carta Q3 2026",
+      "date": "Nov 2026",
+      "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+      "what": "664 days from seed to Series A (US)"
+    }
+  },
+  "sheet": [
+    {
+      "title": "Company",
+      "subtitle": "founder interview",
+      "rows": [
+        {
+          "label": "Stage",
+          "value": "Pre-product",
+          "tag": "f"
+        },
+        {
+          "label": "Founded",
+          "value": "2026, Manchester",
+          "tag": "f"
+        },
+        {
+          "label": "Team",
+          "value": "2 co-founders",
+          "tag": "f"
+        },
+        {
+          "label": "Launch target",
+          "value": "Apr 2027",
+          "tag": "f"
+        },
+        {
+          "label": "Price",
+          "value": "£14 a month",
+          "tag": "f"
+        }
+      ]
+    },
+    {
+      "title": "Evidence so far",
+      "subtitle": "what exists today",
+      "rows": [
+        {
+          "label": "Customer interviews",
+          "value": "31",
+          "tag": "f"
+        },
+        {
+          "label": "Waitlist",
+          "value": "212",
+          "tag": "f"
+        },
+        {
+          "label": "Paying customers",
+          "value": "0",
+          "tag": "f"
+        },
+        {
+          "label": "Pre-orders",
+          "value": "0",
+          "tag": "f"
+        },
+        {
+          "label": "Distribution pilots",
+          "value": "1 agreed, 0 run",
+          "tag": "f"
+        }
+      ]
+    },
+    {
+      "title": "Raise",
+      "subtitle": "pre-seed",
+      "rows": [
+        {
+          "label": "Raising",
+          "value": "£400k",
+          "tag": "f"
+        },
+        {
+          "label": "Valuation cap",
+          "value": "£4M",
+          "tag": "f"
+        },
+        {
+          "label": "Founder dilution",
+          "value": "~10%",
+          "tag": "a"
+        },
+        {
+          "label": "Fixed burn",
+          "value": "£22k a month",
+          "tag": "f"
+        },
+        {
+          "label": "Runway from launch, at plan",
+          "value": "19 months",
+          "tag": "a"
+        },
+        {
+          "label": "Avg US pre-seed instrument",
+          "value": "$276k",
+          "tag": "b",
+          "src": "c1",
+          "fit": "partial",
+          "fitNote": "US data, not UK"
+        }
+      ]
+    },
+    {
+      "title": "Unit economics",
+      "subtitle": "at founder plan",
+      "rows": [
+        {
+          "label": "Target CAC",
+          "value": "£60",
+          "tag": "f"
+        },
+        {
+          "label": "Assumed churn",
+          "value": "5% a month",
+          "tag": "f"
+        },
+        {
+          "label": "SMB churn benchmark",
+          "value": "~4.2% a month",
+          "tag": "b",
+          "src": "sx",
+          "fit": "partial",
+          "fitNote": "software sold to small businesses, not micro-businesses"
+        },
+        {
+          "label": "Lifetime value",
+          "value": "£224",
+          "tag": "a"
+        },
+        {
+          "label": "Lifetime value ÷ CAC",
+          "value": "3.7×",
+          "tag": "a"
+        },
+        {
+          "label": "CAC payback",
+          "value": "5.4 months",
+          "tag": "a"
+        }
+      ]
+    },
+    {
+      "title": "Market",
+      "subtitle": "UK, official figures",
+      "wide": true,
+      "rows": [
+        {
+          "label": "Making Tax Digital wave 1 (over £50k)",
+          "value": "~864k people",
+          "tag": "v",
+          "src": "mtd864"
+        },
+        {
+          "label": "Wave 1 with no agent",
+          "value": "~216k",
+          "tag": "v",
+          "src": "litrg"
+        },
+        {
+          "label": "Next threshold",
+          "value": "£30k from Apr 2027",
+          "tag": "v",
+          "src": "mtd"
+        },
+        {
+          "label": "Added at £20k, Apr 2028",
+          "value": "~970k",
+          "tag": "v",
+          "src": "mtd20"
+        },
+        {
+          "label": "First quarterly updates sent",
+          "value": "436k+",
+          "tag": "v",
+          "src": "mtd"
+        },
+        {
+          "label": "Self-employed in construction",
+          "value": "~735k",
+          "tag": "v",
+          "src": "bcis"
+        },
+        {
+          "label": "Max revenue pool, all UK self-employed construction",
+          "value": "~£123M a year",
+          "tag": "a"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Customer and problem",
+      "kind": "customers",
+      "status": "progress",
+      "role": "Who has the pain and why now: self-employed tradespeople pushed into quarterly digital tax reporting by law.",
+      "callout": "~864k in wave 1",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "Target: self-employed tradespeople with income over £30k, who join Making Tax Digital in April 2027."
+        },
+        {
+          "tag": "v",
+          "text": "Making Tax Digital for Income Tax has been mandatory since April 2026 for sole traders and landlords over £50k. The threshold drops to £30k in April 2027 and £20k in April 2028.",
+          "src": "mtd"
+        },
+        {
+          "tag": "v",
+          "text": "About 864,000 people were expected in the first wave. About 216,000 of them have no accountant or agent.",
+          "src": "litrg"
+        },
+        {
+          "tag": "v",
+          "text": "About 735,000 people are self-employed in UK construction, more than any other industry, though the number fell 2.7% in the year to Q3 2026.",
+          "src": "bcis"
+        },
+        {
+          "tag": "f",
+          "text": "31 interviews so far. The most common complaint: receipts lost in the van and paperwork done late at night."
+        },
+        {
+          "tag": "a",
+          "text": "The pain is real and legally mandated, which is rare. But the law requires recognised software, not this software."
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "kind": "app",
+      "status": "progress",
+      "role": "A voice-first app: log jobs and costs by speaking, photograph receipts, send quarterly updates automatically.",
+      "callout": "MVP in build",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "MVP in build, with launch targeted for April 2027 to meet the second wave."
+        },
+        {
+          "tag": "v",
+          "text": "Quarterly updates must be sent through recognised software.",
+          "src": "mtd864"
+        },
+        {
+          "tag": "a",
+          "text": "Getting onto HMRC’s recognised list gates the whole launch. Start that before polishing features."
+        },
+        {
+          "tag": "a",
+          "text": "The wedge is a workflow built for the van rather than the desk. It is easy for a funded incumbent to copy, so the moat has to come from distribution."
+        }
+      ]
+    },
+    {
+      "name": "Distribution",
+      "kind": "funnel",
+      "status": "assumed",
+      "role": "How customers will be reached: trade merchant counters, accountant referrals and trades creators online.",
+      "callout": "£60 target CAC",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "Plan: sign-ups at trade merchant counters, accountant referrals, and trades creators on TikTok and YouTube."
+        },
+        {
+          "tag": "f",
+          "text": "One merchant branch has agreed to a two-week counter pilot."
+        },
+        {
+          "tag": "v",
+          "text": "Banks bundle accounting software: FreeAgent is free for NatWest, RBS, Ulster Bank and Mettle business customers.",
+          "src": "bs"
+        },
+        {
+          "tag": "b",
+          "text": "Small-business software customers typically cost $100 to $400 to acquire. Low-confidence source.",
+          "src": "wf",
+          "fit": "poor",
+          "fitNote": "US, all industries, single low-quality source"
+        },
+        {
+          "tag": "a",
+          "text": "A £60 CAC sits well below typical benchmarks. It is the number most likely to be wrong, and the one the pilot must test."
+        }
+      ]
+    },
+    {
+      "name": "Unit economics",
+      "kind": "economics",
+      "status": "assumed",
+      "role": "Whether each customer is worth more than they cost to win and serve.",
+      "callout": "LTV ÷ CAC 3.7× on plan",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "Price £14 a month, target CAC £60, assumed churn 5% a month."
+        },
+        {
+          "tag": "b",
+          "text": "Median monthly logo churn for software sold to small businesses is about 4.2%.",
+          "src": "sx",
+          "fit": "partial",
+          "fitNote": "small businesses, not sole traders"
+        },
+        {
+          "tag": "b",
+          "text": "Baremetrics calls 3 to 5% a month good for small-business software, but its observed cohorts run 5.8 to 8.4%.",
+          "src": "bm",
+          "fit": "partial",
+          "fitNote": "cross-industry subscription data"
+        },
+        {
+          "tag": "a",
+          "text": "At plan, the average customer stays about 20 months and is worth about £224 in gross profit, 3.7 times the target CAC."
+        },
+        {
+          "tag": "a",
+          "text": "Seasonal work and failing sole traders push churn up. Annual plans are the main defence."
+        }
+      ]
+    },
+    {
+      "name": "Team and capital",
+      "kind": "team",
+      "status": "progress",
+      "role": "Who is building it and how long the money lasts.",
+      "callout": "Raising £400k",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "Two co-founders: a former electrician, who brings the customer insight, and a software engineer."
+        },
+        {
+          "tag": "f",
+          "text": "Raising £400k at a £4M valuation cap, with planned fixed burn of £22k a month."
+        },
+        {
+          "tag": "a",
+          "text": "UK angels usually expect SEIS or EIS tax relief, which a standard US SAFE generally does not qualify for. UK founders typically use an advance subscription agreement instead."
+        },
+        {
+          "tag": "b",
+          "text": "In the US, the average pre-seed instrument was $276k in Q2 2026, and 35% of pre-seed rounds were under $250k.",
+          "src": [
+            "c1",
+            "c2"
+          ],
+          "fit": "partial",
+          "fitNote": "US market; UK rounds use SEIS/EIS"
+        },
+        {
+          "tag": "b",
+          "text": "Median time from seed to Series A was 664 days in Q3 2026 (US data).",
+          "src": "ss",
+          "fit": "partial",
+          "fitNote": "US market, all sectors"
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "items": [
+      {
+        "label": "Problem evidence",
+        "score": 3,
+        "note": "31 interviews and a legal mandate. Missing: proof people will pay."
+      },
+      {
+        "label": "Why now",
+        "score": 4,
+        "note": "A dated, government-set deadline in April 2027."
+      },
+      {
+        "label": "Team–market fit",
+        "score": 3,
+        "note": "Ex-electrician co-founder. No commercial or sales hire yet."
+      },
+      {
+        "label": "Traction",
+        "score": 1,
+        "note": "Waitlist only. No paying customers or pre-orders."
+      },
+      {
+        "label": "Distribution proof",
+        "score": 1,
+        "note": "One pilot agreed, none run."
+      },
+      {
+        "label": "Defensibility",
+        "score": 1,
+        "note": "Workflow is copyable; free incumbents are well funded."
+      }
+    ]
+  },
+  "unit": {
+    "title": "Unit economics and runway",
+    "intro": "A month-by-month model from launch. Start from the founder’s plan, then switch to benchmark-adjusted inputs to see how fragile it is.",
+    "plan": {
+      "price": 14,
+      "churn": 5,
+      "cac": 60,
+      "gm": 80,
+      "adds": 40,
+      "grow": 12,
+      "burn": 22,
+      "cash": 400
+    },
+    "bench": {
+      "price": 14,
+      "churn": 7,
+      "cac": 200,
+      "gm": 75,
+      "adds": 40,
+      "grow": 8,
+      "burn": 22,
+      "cash": 400
+    },
+    "hints": {
+      "price": "Founder input.",
+      "churn": "SMB software median about 4.2%; micro-businesses run higher.",
+      "cac": "Small-business benchmarks run $100 to $400.",
+      "gm": "After hosting, AI and filing costs.",
+      "adds": "Waitlist conversion plus first channel.",
+      "grow": "Month-on-month.",
+      "burn": "Salaries and running costs, excluding acquisition.",
+      "cash": "Pre-seed round at close."
+    },
+    "seedArr": 250000,
+    "caveat": "Acquisition spend is new customers × CAC, on top of fixed burn. No VAT, tax credits or further raises. A planning tool, not a forecast."
+  },
+  "rivals": {
+    "title": "The competition is mostly free",
+    "intro": "Recognised tools a tradesperson could use for quarterly updates today, with entry prices from comparison sites. Prices differ between sources and change often.",
+    "rows": [
+      {
+        "name": "FreeAgent",
+        "price": "£19 + VAT",
+        "priceNum": 19,
+        "freeRoute": "Free with NatWest, RBS, Ulster Bank or Mettle business accounts",
+        "builtFor": "Freelancers and small businesses",
+        "note": "The bank bundle is the real threat",
+        "tag": "v",
+        "src": [
+          "bs",
+          "ctc"
+        ]
+      },
+      {
+        "name": "QuickBooks Sole Trader",
+        "price": "£10 + VAT",
+        "priceNum": 10,
+        "freeRoute": "Introductory discount only",
+        "builtFor": "Sole traders, general",
+        "note": "Cheapest big-name paid plan",
+        "tag": "v",
+        "src": [
+          "sb",
+          "ctc"
+        ]
+      },
+      {
+        "name": "Coconut",
+        "price": "£10 to £22, by plan",
+        "priceNum": 16,
+        "freeRoute": "None found",
+        "builtFor": "Self-employed, including CIS subcontractors",
+        "note": "Closest to Fieldbook’s niche",
+        "tag": "u",
+        "src": [
+          "sb",
+          "fif"
+        ]
+      },
+      {
+        "name": "QuickFile",
+        "price": "Free",
+        "priceNum": 0,
+        "freeRoute": "Free",
+        "builtFor": "Small businesses, general",
+        "note": "Recognised and free",
+        "tag": "u",
+        "src": "sb"
+      },
+      {
+        "name": "Fieldbook (plan)",
+        "price": "£14",
+        "priceNum": 14,
+        "freeRoute": "None",
+        "builtFor": "Tradespeople, voice-first",
+        "note": "Must beat free on workflow",
+        "tag": "f",
+        "isSubject": true
+      }
+    ],
+    "analysis": "Fieldbook can’t win on price or on compliance, because both are already free once bank bundles are counted. It has to win on the workflow in the van and on reaching tradespeople where incumbents don’t, such as merchant counters."
+  },
+  "risks": {
+    "title": "Riskiest assumptions, and how to test each this month",
+    "intro": "Ordered by how much of the plan collapses if the assumption is wrong. Each test is cheap enough to run before raising.",
+    "items": [
+      {
+        "title": "Tradespeople will pay when free tools exist",
+        "text": "Free recognised software and bank bundles cover the legal requirement already.",
+        "tag": "a",
+        "test": "Sell annual pre-orders at £120 to the waitlist. Aim for at least 10% conversion within two weeks."
+      },
+      {
+        "title": "Merchant counters can acquire customers for about £60",
+        "text": "The plan’s CAC is below every benchmark found.",
+        "tag": "a",
+        "test": "Run the agreed counter pilot. Count sign-ups per staffed hour and work out the true cost of each."
+      },
+      {
+        "title": "Voice capture works on site",
+        "text": "Noisy vans, accents and trade jargon could make voice logging unreliable.",
+        "tag": "f",
+        "test": "Run a concierge test: 10 tradespeople log by voice for two weeks while a person transcribes behind the scenes."
+      },
+      {
+        "title": "Churn stays at or below 5% a month",
+        "text": "Micro-business churn often runs higher than the SMB median, and trades work is seasonal.",
+        "tag": "b",
+        "test": "Offer an annual plan from day one and track how many pilot users are still active at month three."
+      },
+      {
+        "title": "HMRC recognition arrives before April 2027",
+        "text": "Without it, the product cannot meet the legal requirement it is sold on.",
+        "tag": "v",
+        "test": "Start the recognition process now and ask HMRC for current timelines. Treat it as the critical path."
+      }
+    ]
+  },
+  "interview": [
+    {
+      "q": "What are you building, in one sentence?",
+      "a": "Voice-first bookkeeping and quarterly tax filing for UK tradespeople."
+    },
+    {
+      "q": "Who is the first customer?",
+      "a": "Self-employed trades earning over £30k, joining MTD in April 2027."
+    },
+    {
+      "q": "What exists today?",
+      "a": "MVP in build; 31 interviews; 212 on the waitlist."
+    },
+    {
+      "q": "Price and business model?",
+      "a": "£14 a month subscription."
+    },
+    {
+      "q": "How will you reach customers?",
+      "a": "Merchant counters, accountant referrals, trades creators."
+    },
+    {
+      "q": "Expected cost to acquire a customer?",
+      "a": "About £60."
+    },
+    {
+      "q": "Team?",
+      "a": "Ex-electrician and a software engineer."
+    },
+    {
+      "q": "Raise, terms and monthly burn?",
+      "a": "£400k at a £4M cap; £22k a month."
+    },
+    {
+      "q": "Gross margin estimate?",
+      "a": "Not known. Benchmark of 75–80% used."
+    }
+  ],
+  "gaps": [
+    "Gross margin: the founder had no estimate, so a benchmark is used.",
+    "Any UK-specific churn or acquisition-cost benchmark for sole-trader software. US and cross-industry figures are used and flagged.",
+    "HMRC’s current timeline for recognising new software.",
+    "How many first-wave tradespeople have already chosen software, and which."
+  ]
+}

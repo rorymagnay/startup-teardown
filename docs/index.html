@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Startup Teardown: Anduril and Fieldbook</title>
+<meta name="claude:search" content="An interactive business teardown of Anduril and Fieldbook, built around a rotatable 3D exploded model of the business’s layers and a dense tearsheet of sourced key statistics tagged by confidence. Includes layer-by-layer facts, calculators, competitors or comparables, risks and an evidence-quality summary. Similar to an equity research note or an investor memo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EDE8; --paper-2:#F4F6F2; --ink:#16232A; --ink-2:#4A5A61; --line:#9AA9A6; --hair:#C9D2CD;
+  --plate:#F7F9F5; --detail:#B9C4BE;
+  --verified:#2453D6; --unconfirmed:#A86C12; --analysis:#6A4BA8; --founder:#0D776D; --bench:#56636D;
+  --risk:#B83A26; --bull:#2F7A4B;
+  --verified-bg:#DCE4FB; --unconfirmed-bg:#F3E6CF; --analysis-bg:#E7E0F3; --founder-bg:#D3ECE8; --bench-bg:#DFE4E7; --risk-bg:#F4DDD7;
+  color-scheme: light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F171B; --paper-2:#141F25; --ink:#E3EAE6; --ink-2:#97A7A3; --line:#4B5C62; --hair:#26343A;
+    --plate:#1D2A31; --detail:#3A4D56;
+    --verified:#7C9DFF; --unconfirmed:#E3AA48; --analysis:#B095EA; --founder:#5CC7BA; --bench:#A9B4BE;
+    --risk:#EC7660; --bull:#6CC48E;
+    --verified-bg:#1C2A4E; --unconfirmed-bg:#3A2D14; --analysis-bg:#2D2440; --founder-bg:#123733; --bench-bg:#283037; --risk-bg:#3D211B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F171B; --paper-2:#141F25; --ink:#E3EAE6; --ink-2:#97A7A3; --line:#4B5C62; --hair:#26343A;
+  --plate:#1D2A31; --detail:#3A4D56;
+  --verified:#7C9DFF; --unconfirmed:#E3AA48; --analysis:#B095EA; --founder:#5CC7BA; --bench:#A9B4BE;
+  --risk:#EC7660; --bull:#6CC48E;
+  --verified-bg:#1C2A4E; --unconfirmed-bg:#3A2D14; --analysis-bg:#2D2440; --founder-bg:#123733; --bench-bg:#283037; --risk-bg:#3D211B;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif; font-size:16px; line-height:1.5; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased}
+a{color:var(--verified)}
+:focus-visible{outline:2px solid var(--verified); outline-offset:3px}
+.wrap{max-width:1280px; margin:0 auto; padding:0 24px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* top bar */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0 0; flex-wrap:wrap}
+.brand{font-stretch:112%; font-weight:700; font-size:15px}
+.brand span{font-weight:400; color:var(--ink-2)}
+.modes{display:flex; border:1.5px solid var(--ink); border-radius:3px; overflow:hidden}
+.modes a{display:block; padding:7px 14px; text-decoration:none; color:var(--ink); font-size:14px; line-height:1.25}
+.modes a + a{border-left:1.5px solid var(--ink)}
+.modes a b{display:block; font-stretch:110%}
+.modes a small{color:var(--ink-2); font-size:12.5px}
+.modes a[aria-current="page"]{background:var(--ink); color:var(--paper)}
+.modes a[aria-current="page"] small{color:var(--paper); opacity:.8}
+
+header.hero{padding:34px 0 0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:end}
+.hero h1{font-stretch:125%; font-weight:800; font-size:clamp(40px,6.6vw,84px); line-height:.95; letter-spacing:-.02em; margin:0}
+.hero h1 .sub{display:block; font-stretch:62%; font-weight:300; letter-spacing:0; color:var(--ink-2)}
+.hero p.lede{max-width:64ch; font-size:18px; color:var(--ink-2); margin:18px 0 0}
+.stamp{border:1.5px solid var(--ink); padding:10px 14px; font-size:13.5px; line-height:1.45; max-width:300px}
+.stamp b{display:block; font-stretch:110%; font-size:15px}
+.example-note{margin:16px 0 0; padding:10px 14px; border-left:4px solid var(--founder); background:var(--founder-bg); font-size:14.5px; max-width:90ch}
+.example-note[hidden]{display:none}
+
+/* tags */
+.tag{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:1px 8px 1px 6px; border-radius:3px; white-space:nowrap; font-stretch:90%; vertical-align:1px}
+.tag::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.t-v{color:var(--verified)} .t-u{color:var(--unconfirmed)} .t-a{color:var(--analysis)} .t-f{color:var(--founder)} .t-b{color:var(--bench)}
+.tag.t-v{background:var(--verified-bg)} .tag.t-u{background:var(--unconfirmed-bg)} .tag.t-a{background:var(--analysis-bg)} .tag.t-f{background:var(--founder-bg)} .tag.t-b{background:var(--bench-bg)}
+.dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor; flex:none}
+.legend{display:flex; flex-wrap:wrap; gap:8px 14px; margin:18px 0 0; align-items:center; font-size:13px; color:var(--ink-2)}
+.legend .tag{font-size:12px}
+
+/* main grid */
+.main{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:28px; margin-top:22px; align-items:start}
+.stage{position:relative; height:600px; border:1px solid var(--hair); background:radial-gradient(circle at 50% 45%, var(--paper-2), var(--paper) 75%); overflow:hidden; touch-action:pan-y}
+.stage canvas{display:block; width:100%; height:100%; cursor:grab; outline:none}
+.stage canvas.dragging{cursor:grabbing} .stage canvas.hovering{cursor:pointer}
+.stage svg.leaders{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.stage svg.leaders line{stroke:var(--ink-2); stroke-width:1}
+.stage svg.leaders circle{fill:var(--ink-2)}
+.stage svg.leaders .on line{stroke:var(--verified)} .stage svg.leaders .on circle{fill:var(--verified)}
+.hud-label{position:absolute; left:0; top:0; transform:translate(-9999px,0); background:none; border:0; padding:2px 4px; margin:0; font:inherit; text-align:left; color:var(--ink); cursor:pointer; white-space:nowrap}
+.hud-label b{display:block; font-stretch:112%; font-weight:700; font-size:16px; line-height:1.15}
+.hud-label span{font-size:12.5px; color:var(--ink-2)}
+.hud-label em{display:block; font-style:normal; font-size:12px; font-weight:600}
+.hud-label em.s-assumed{color:var(--unconfirmed)} .hud-label em.s-progress{color:var(--founder)}
+.hud-label.on b{color:var(--verified)}
+.hud{position:absolute; font-size:12.5px; color:var(--ink-2); pointer-events:none}
+.hud.tl{left:14px; top:12px} .hud.bl{left:14px; bottom:12px}
+.hud.tl b{color:var(--ink); font-weight:600}
+.status-key{position:absolute; left:14px; top:58px; display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--ink-2); pointer-events:none}
+.status-key[hidden]{display:none}
+.status-key i{display:inline-block; width:18px; height:10px; margin-right:6px; vertical-align:-1px; border:1.5px solid var(--ink)}
+.status-key i.p{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%); opacity:.6}
+.status-key i.s{background:var(--ink)}
+.status-key i.g{border-style:dashed}
+.ctrls{position:absolute; right:14px; bottom:12px; display:flex; gap:14px; align-items:center; font-size:13px; color:var(--ink-2)}
+.ctrls label{display:flex; gap:8px; align-items:center}
+.ctrls input{width:110px; accent-color:var(--verified)}
+.btn{font:inherit; font-size:13.5px; font-weight:600; color:var(--ink); background:var(--paper-2); border:1px solid var(--line); border-radius:3px; padding:6px 11px; cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.45; cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.stage .reset{position:absolute; right:14px; top:12px}
+.corner{position:absolute; width:14px; height:14px; border-color:var(--line); border-style:solid; pointer-events:none}
+.corner.a{left:6px; top:6px; border-width:1px 0 0 1px}.corner.b{right:6px; top:6px; border-width:1px 1px 0 0}
+.corner.c{left:6px; bottom:6px; border-width:0 0 1px 1px}.corner.d{right:6px; bottom:6px; border-width:0 1px 1px 0}
+.no3d{position:absolute; inset:0; display:none; place-items:center; padding:24px; text-align:center; color:var(--ink-2)}
+
+/* tearsheet */
+.sheet{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 22px; align-content:start}
+.grp h3{margin:0; padding:6px 0 5px; border-top:2px solid var(--ink); font-stretch:110%; font-size:14px; font-weight:700; display:flex; justify-content:space-between}
+.grp h3 span{font-weight:400; font-stretch:100%; color:var(--ink-2); font-size:12.5px}
+.grp dl{margin:0}
+.row{display:grid; grid-template-columns:minmax(0,1fr) auto 12px; gap:8px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--hair); font-size:13.5px; line-height:1.3}
+.row dt{color:var(--ink-2)}
+.row dd{margin:0; font-weight:650; text-align:right}
+.row dd a{color:inherit; text-decoration:none; border-bottom:1px dotted var(--line)}
+.row .dot{align-self:center}
+.grp.wide{grid-column:1 / -1}
+
+/* layer detail */
+.detail{margin-top:26px; display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:28px; border-top:2px solid var(--ink); padding-top:16px}
+.detail .idx{font-size:13.5px; color:var(--ink-2)}
+.detail h2{font-stretch:115%; font-weight:800; font-size:30px; line-height:1.05; margin:2px 0 6px}
+.detail .role{font-size:15.5px; color:var(--ink-2); margin:0 0 12px}
+.detail .state{font-size:13px; font-weight:600; margin-bottom:12px}
+.detail .state.s-assumed{color:var(--unconfirmed)} .detail .state.s-progress{color:var(--founder)} .detail .state.s-built{color:var(--ink-2)}
+.facts{list-style:none; margin:0; padding:0; columns:2; column-gap:26px}
+.facts li{break-inside:avoid; display:grid; grid-template-columns:92px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid var(--hair); font-size:14.5px}
+.facts li .tag{justify-self:start; margin-top:2px}
+.facts .src{display:block; font-size:12px; color:var(--ink-2); margin-top:2px}
+.facts .src a{color:var(--ink-2)}
+.nav-layers{display:flex; gap:8px}
+
+section.block{margin-top:72px}
+section.block h2{font-stretch:115%; font-weight:800; font-size:clamp(26px,3.4vw,40px); line-height:1.05; margin:0 0 8px; letter-spacing:-.01em}
+section.block .intro{color:var(--ink-2); max-width:70ch; margin:0 0 22px; font-size:16.5px}
+
+/* tables */
+.table-wrap{overflow-x:auto; border-top:2px solid var(--ink)}
+table.tbl{width:100%; border-collapse:collapse; min-width:760px; font-size:14.5px}
+.tbl th{text-align:right; font-weight:600; font-size:13px; color:var(--ink-2); padding:10px; border-bottom:1px solid var(--line); vertical-align:bottom}
+.tbl th:first-child,.tbl td:first-child{text-align:left; padding-left:0}
+.tbl td{text-align:right; padding:11px 10px; border-bottom:1px solid var(--hair); vertical-align:top}
+.tbl td.l, .tbl th.l{text-align:left}
+.tbl td:first-child b{font-stretch:110%; font-size:15.5px}
+.tbl td small{display:block; color:var(--ink-2); font-size:12.5px}
+.tbl tr.focus td{background:var(--verified-bg)}
+.tbl tr.plan td{background:var(--founder-bg)}
+.multbar{display:flex; align-items:center; gap:10px; justify-content:flex-end}
+.multbar i{display:block; height:9px; background:var(--ink); border-radius:1px}
+.tbl tr.focus .multbar i{background:var(--verified)} .tbl tr.plan .multbar i{background:var(--founder)}
+.multbar b{min-width:52px; font-stretch:110%}
+.read{margin-top:14px; font-size:15.5px; max-width:76ch}
+.fine{font-size:13px; color:var(--ink-2); margin-top:8px; max-width:84ch}
+
+/* calculators */
+.calc{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; border-top:2px solid var(--ink); padding-top:20px}
+.scen{display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap}
+.ctrl-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px}
+.ctrl{margin-bottom:14px}
+.ctrl label{display:flex; justify-content:space-between; gap:8px; font-weight:600; font-size:14px; margin-bottom:2px}
+.ctrl label output{font-stretch:110%; font-weight:700; font-size:16px}
+.ctrl small{display:block; color:var(--ink-2); font-size:12.5px; margin-top:0}
+input[type=range]{width:100%; accent-color:var(--verified); height:26px; margin:0}
+.result .lbl{font-size:14px; color:var(--ink-2)}
+.result .big{font-stretch:125%; font-weight:800; font-size:clamp(48px,6.4vw,78px); line-height:1; letter-spacing:-.02em}
+.result .big.neg{color:var(--risk)}
+.result .verdict{font-size:18px; font-weight:600; margin:8px 0 16px}
+.kv{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px}
+.kv div{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--hair); font-size:14.5px}
+.kv div span{color:var(--ink-2)} .kv div b{font-weight:650; text-align:right}
+.kv div.bad b{color:var(--risk)} .kv div.good b{color:var(--bull)}
+.result .caveat{font-size:13px; color:var(--ink-2); margin-top:12px; max-width:60ch}
+.mini-chart{margin-top:18px}
+.mini-chart svg{display:block; width:100%; height:auto}
+
+/* charts */
+.chart-wrap{border-top:2px solid var(--ink); padding-top:20px; overflow-x:auto}
+.chart-wrap svg{display:block; min-width:560px; width:100%; height:auto}
+.gridline{stroke:var(--hair); stroke-width:1}
+.axis-label{font-size:12.5px; fill:var(--ink-2)}
+.series-val{stroke:var(--ink); stroke-width:2.5; fill:none}
+.series-rev{stroke:var(--verified); stroke-width:2.5; fill:none}
+.series-proj{stroke:var(--verified); stroke-width:2.5; stroke-dasharray:5 5; fill:none}
+.pt-val{fill:var(--paper); stroke:var(--ink); stroke-width:2}
+.pt-rev{fill:var(--paper); stroke:var(--verified); stroke-width:2}
+.pt-label{font-size:13px; font-weight:600; fill:var(--ink)}
+.pt-label.rev{fill:var(--verified)}
+.pt-label.bad{fill:var(--risk)}
+.dim{stroke:var(--ink-2); stroke-width:1}
+.zero{stroke:var(--risk); stroke-width:1; stroke-dasharray:3 3}
+.chart-key{display:flex; flex-wrap:wrap; gap:18px; font-size:13.5px; color:var(--ink-2); margin-top:8px}
+.chart-key span{display:inline-flex; align-items:center; gap:8px}
+.chart-key i{display:inline-block; width:22px; height:0; border-top:2.5px solid var(--ink)}
+.chart-key i.rev{border-color:var(--verified)} .chart-key i.proj{border-color:var(--verified); border-top-style:dashed}
+
+/* cases, risks, readiness */
+.cases{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px}
+.case h3{font-stretch:115%; font-size:22px; margin:0; padding:8px 0; border-top:4px solid var(--bull)}
+.case.bear h3{border-color:var(--risk)}
+.case ul{list-style:none; margin:0; padding:0}
+.case li{padding:12px 0; border-bottom:1px solid var(--hair)}
+.case li h4{margin:0 0 3px; font-size:16.5px; display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+.case li p{margin:0; color:var(--ink-2); font-size:14.5px}
+.risks{list-style:none; margin:0; padding:0; counter-reset:r; border-top:2px solid var(--ink)}
+.risks li{display:grid; grid-template-columns:40px minmax(0,1.1fr) minmax(0,1fr); gap:18px; padding:14px 0; border-bottom:1px solid var(--hair); align-items:start}
+.risks li::before{counter-increment:r; content:counter(r); width:28px; height:28px; border:2px solid var(--risk); color:var(--risk); border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:13px}
+.risks h4{margin:0 0 3px; font-size:16.5px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.risks p{margin:0; color:var(--ink-2); font-size:14.5px}
+.risks .test{font-size:14.5px; border-left:3px solid var(--founder); padding-left:12px}
+.risks .test b{display:block; font-size:12.5px; color:var(--founder)}
+.ready{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 26px; border-top:2px solid var(--ink)}
+.ready div{padding:11px 0; border-bottom:1px solid var(--hair)}
+.ready .top{display:flex; justify-content:space-between; align-items:center; font-weight:650; font-size:15px}
+.pips{display:flex; gap:3px}
+.pips i{width:16px; height:7px; border:1px solid var(--ink); border-radius:1px}
+.pips i.on{background:var(--ink)}
+.ready p{margin:3px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+.sources{columns:2; column-gap:40px; padding:16px 0 0; margin:0; list-style:none; font-size:13.5px; border-top:2px solid var(--ink)}
+.sources li{break-inside:avoid; margin-bottom:9px; color:var(--ink-2)}
+.sources a{font-weight:600}
+footer{margin:72px 0 0; padding:22px 0 46px; border-top:1px solid var(--hair); font-size:13.5px; color:var(--ink-2)}
+
+@media (max-width: 1040px){
+  .main{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr; gap:12px}
+}
+@media (max-width: 760px){
+  header.hero{grid-template-columns:1fr}
+  .stage{height:470px}
+  .sheet{grid-template-columns:1fr}
+  .facts{columns:1}
+  .calc,.cases{grid-template-columns:1fr}
+  .ctrl-grid,.kv{grid-template-columns:1fr}
+  .ready{grid-template-columns:1fr}
+  .risks li{grid-template-columns:36px minmax(0,1fr)}
+  .risks li .test{grid-column:2}
+  .sources{columns:1}
+  .facts li{grid-template-columns:1fr; gap:4px}
+  .ctrls input{width:80px}
+  .hud.bl{display:none}
+  .modes a{padding:6px 10px}
+}
+@media print{
+  .ctrls,.reset,.nav-layers,.scen,.modes{display:none}
+  section.block{break-inside:avoid}
+}
+
+.dot.hollow{background:transparent; border:1.5px solid currentColor}
+.fit{display:block; font-size:12px; color:var(--bench); margin-top:2px}
+.fit.poor{color:var(--risk)}
+.method{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; border-top:2px solid var(--ink); padding-top:18px}
+.mix{display:flex; height:14px; border:1px solid var(--ink); border-radius:2px; overflow:hidden; margin:8px 0 10px}
+.mix i{display:block; height:100%}
+.mix-key{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--ink-2)}
+.mix-key span{display:inline-flex; align-items:center; gap:6px}
+.mstats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 18px; margin-top:14px}
+.mstats div{border-bottom:1px solid var(--hair); padding:7px 0}
+.mstats b{display:block; font-stretch:115%; font-size:24px; line-height:1.1}
+.mstats span{font-size:13px; color:var(--ink-2)}
+.method h3{font-stretch:110%; font-size:17px; margin:0 0 6px}
+.gaps{margin:0; padding:0; list-style:none}
+.gaps li{padding:7px 0 7px 18px; border-bottom:1px solid var(--hair); font-size:14.5px; position:relative}
+.gaps li::before{content:""; position:absolute; left:2px; top:14px; width:8px; height:8px; border:1.5px solid var(--unconfirmed); border-radius:50%}
+.qa{margin:14px 0 0; border-top:1px solid var(--line)}
+.qa div{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:14px; padding:7px 0; border-bottom:1px solid var(--hair); font-size:14px}
+.qa dt{color:var(--ink-2)} .qa dd{margin:0; font-weight:600}
+.modes[hidden]{display:none}
+@media (max-width: 760px){ .method{grid-template-columns:1fr} .qa div{grid-template-columns:1fr; gap:2px} .mstats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <div class="brand">Startup Teardown <span id="brand-sub"></span></div>
+  <nav class="modes" id="modes" aria-label="Teardowns in this file" hidden></nav>
+</div>
+
+<header class="hero">
+  <div>
+    <h1><span id="h-name"></span> <span class="sub">taken apart</span></h1>
+    <p class="lede" id="h-lede"></p>
+  </div>
+  <div class="stamp" id="h-stamp"></div>
+</header>
+<p class="example-note" id="h-note" hidden></p>
+<div class="legend" id="legend"></div>
+
+<div class="main">
+  <div class="stage" id="stage">
+    <canvas id="gl" tabindex="0" aria-label="Rotatable 3D model of the business layers. Drag or use the arrow keys to rotate."></canvas>
+    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+    <div class="hud tl"><b>Assembly view</b><br>Drag to rotate, select a layer</div>
+    <div class="status-key" id="status-key" hidden>
+      <span><i class="s"></i>In place</span><span><i class="p"></i>In progress</span><span><i class="g"></i>Untested assumption</span>
+    </div>
+    <div class="hud bl" id="readout"></div>
+    <button class="btn reset" type="button" id="reset">Reset view</button>
+    <div class="ctrls"><label for="spread">Explode <input type="range" id="spread" min="0.45" max="3" step="0.05" value="2.1"></label></div>
+    <div class="no3d" id="no3d">The 3D view needs WebGL, which this browser has turned off. Every layer’s detail is still listed below.</div>
+  </div>
+  <div class="sheet" id="sheet" aria-label="Key statistics"></div>
+</div>
+
+<section class="detail" aria-live="polite" aria-label="Selected layer">
+  <div>
+    <div class="idx" id="p-index"></div>
+    <h2 id="p-title"></h2>
+    <div class="state" id="p-state"></div>
+    <p class="role" id="p-role"></p>
+    <div class="nav-layers"><button class="btn" type="button" id="prev">Layer above</button><button class="btn" type="button" id="next">Layer below</button></div>
+  </div>
+  <ul class="facts" id="p-facts"></ul>
+</section>
+
+<section class="block" id="sec-readiness" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <div class="ready" id="ready"></div>
+</section>
+
+<section class="block" id="sec-comps" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr id="comps-head"></tr></thead>
+    <tbody id="comps"></tbody></table></div>
+  <p class="read" data-f="analysis"></p><p class="fine" data-f="fine"></p>
+</section>
+
+<section class="block" id="sec-rivals" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th scope="col">Product</th><th scope="col">Entry price</th><th scope="col" class="l">Free route</th><th scope="col" class="l">Built for</th><th scope="col" class="l">Note</th></tr></thead>
+    <tbody id="rivals"></tbody></table></div>
+  <p class="read" data-f="analysis"></p>
+</section>
+
+<section class="block" id="sec-returns" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <div class="calc">
+    <div>
+      <div class="scen" role="group" aria-label="Scenarios">
+        <button class="btn" type="button" data-s="bear">Bear case</button><button class="btn" type="button" data-s="base">Base case</button><button class="btn" type="button" data-s="bull">Bull case</button>
+      </div>
+      <div class="ctrl-grid">
+        <div class="ctrl"><label for="g">Revenue growth a year <output id="g-out"></output></label><input type="range" id="g" min="0" max="120" step="1"><small data-h="growth"></small></div>
+        <div class="ctrl"><label for="y">Exit year <output id="y-out"></output></label><input type="range" id="y" step="1"><small data-h="exitYear"></small></div>
+        <div class="ctrl"><label for="m">Exit value ÷ revenue <output id="m-out"></output></label><input type="range" id="m" min="1" max="30" step="0.5"><small data-h="multiple"></small></div>
+        <div class="ctrl"><label for="d"><span id="l-d">Dilution before exit</span> <output id="d-out"></output></label><input type="range" id="d" min="0" max="50" step="1"><small data-h="dilution"></small></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="lbl">Annual return (IRR)</div>
+      <div class="big" id="r-irr"></div>
+      <div class="verdict" id="r-verdict"></div>
+      <div class="kv">
+        <div><span>Money multiple (MOIC)</span><b id="r-moic"></b></div>
+        <div><span>Revenue in exit year</span><b id="r-rev"></b></div>
+        <div><span>Value at exit</span><b id="r-ev"></b></div>
+        <div><span id="r-proj-l">Implied next-year revenue</span><b id="r-proj"></b></div>
+        <div><span>Growth to get money back</span><b id="r-be"></b></div>
+        <div><span>Holding period</span><b id="r-hold"></b></div>
+      </div>
+      <p class="caveat" data-f="caveat"></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sec-unit" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <div class="calc">
+    <div>
+      <div class="scen" role="group" aria-label="Input sets"><button class="btn" type="button" data-u="plan">Founder plan</button><button class="btn" type="button" data-u="bench">Benchmark-adjusted</button></div>
+      <div class="ctrl-grid">
+        <div class="ctrl"><label for="u-price"><span id="l-price">Price a month</span> <output id="u-price-out"></output></label><input type="range" id="u-price" step="1"><small data-h="price"></small></div>
+        <div class="ctrl"><label for="u-churn">Monthly churn <output id="u-churn-out"></output></label><input type="range" id="u-churn" min="0.5" max="15" step="0.5"><small data-h="churn"></small></div>
+        <div class="ctrl"><label for="u-cac"><span id="l-cac">Cost to acquire a customer</span> <output id="u-cac-out"></output></label><input type="range" id="u-cac" step="10"><small data-h="cac"></small></div>
+        <div class="ctrl" id="c-capex" hidden><label for="u-capex"><span id="l-capex">Upfront cost per new customer</span> <output id="u-capex-out"></output></label><input type="range" id="u-capex" step="50"><small data-h="capex"></small></div>
+        <div class="ctrl"><label for="u-gm">Gross margin <output id="u-gm-out"></output></label><input type="range" id="u-gm" min="20" max="95" step="5"><small data-h="gm"></small></div>
+        <div class="ctrl"><label for="u-adds"><span id="l-adds">New customers in month 1</span> <output id="u-adds-out"></output></label><input type="range" id="u-adds" step="5"><small data-h="adds"></small></div>
+        <div class="ctrl"><label for="u-grow">Growth in new customers <output id="u-grow-out"></output></label><input type="range" id="u-grow" min="0" max="30" step="1"><small data-h="grow"></small></div>
+        <div class="ctrl"><label for="u-burn">Fixed burn a month <output id="u-burn-out"></output></label><input type="range" id="u-burn" step="1"><small data-h="burn"></small></div>
+        <div class="ctrl"><label for="u-cash">Cash raised <output id="u-cash-out"></output></label><input type="range" id="u-cash" step="50"><small data-h="cash"></small></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="lbl">Runway from launch</div>
+      <div class="big" id="u-run"></div>
+      <div class="verdict" id="u-verdict"></div>
+      <div class="kv">
+        <div id="kv-ltvcac"><span id="l-ltvcac">Lifetime value ÷ CAC</span><b id="u-ltvcac"></b></div>
+        <div><span>Lifetime value</span><b id="u-ltv"></b></div>
+        <div id="kv-pay"><span id="l-pay">CAC payback</span><b id="u-pay"></b></div>
+        <div><span>Average customer life</span><b id="u-life"></b></div>
+        <div><span id="l-cust">Customers at cash-out</span><b id="u-cust"></b></div>
+        <div><span>Monthly revenue at cash-out</span><b id="u-mrr"></b></div>
+        <div><span id="l-be">Customers to cover fixed burn</span><b id="u-be"></b></div>
+        <div><span>Customer ceiling at final acquisition rate</span><b id="u-ceil"></b></div>
+      </div>
+      <div class="mini-chart"><svg id="u-chart" viewBox="0 0 640 230" role="img" aria-label="Cash balance and monthly revenue over 36 months"></svg></div>
+      <div class="chart-key"><span><i></i>Cash balance</span><span><i class="rev"></i>Monthly revenue (right scale)</span></div>
+      <p class="caveat" data-f="caveat"></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sec-timeline" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <div class="chart-wrap"><svg id="chart" viewBox="0 0 900 380" role="img" aria-label="Valuation and revenue over time, log scale"></svg></div>
+  <div class="chart-key"><span><i></i>Valuation at funding rounds</span><span><i class="rev"></i>Annual revenue</span><span id="proj-key"><i class="proj"></i>Projection (unconfirmed)</span></div>
+</section>
+
+<section class="block" id="sec-cases" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <div class="cases"><div class="case bull"><h3>Bull</h3><ul id="bull"></ul></div><div class="case bear"><h3>Bear</h3><ul id="bear"></ul></div></div>
+</section>
+
+<section class="block" id="sec-risks" hidden>
+  <h2 data-f="title"></h2><p class="intro" data-f="intro"></p>
+  <ol class="risks" id="risks"></ol>
+</section>
+
+<section class="block" id="sec-method">
+  <h2>How this teardown was built</h2>
+  <p class="intro">What the evidence is made of, and what could not be found. Read this before relying on any single number.</p>
+  <div class="method">
+    <div>
+      <h3>Evidence mix</h3>
+      <div class="mix" id="mix" role="img"></div>
+      <div class="mix-key" id="mix-key"></div>
+      <div class="mstats" id="mstats"></div>
+      <dl class="qa" id="qa" hidden></dl>
+    </div>
+    <div>
+      <h3>Could not find or verify</h3>
+      <ul class="gaps" id="gaps"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Sources</h2>
+  <ul class="sources" id="sources"></ul>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const TEARDOWN_DATA = [{"schemaVersion": 1, "key": "anduril", "name": "Anduril", "mode": "established", "switchLabel": "Late-stage, private", "researched": "14 Dec 2026", "currency": "$", "lede": "How a nine-year-old defence startup turns venture capital into factories, software and $2.2B of revenue, and what has to go right for an investor paying $61B.", "stamp": {"title": "Anduril Industries", "body": "Private, Series H. Founded 2017, Costa Mesa. About 7,000 staff. Researched 14 Dec 2026."}, "note": null, "footer": "A prototype output of the Startup Teardown skill. Not investment advice. Private-company figures are unaudited and may be out of date; check the sources before relying on them.", "sources": {"tc": {"name": "TechCrunch", "date": "May 2026", "url": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/", "what": "Series H, valuation, total raised, 2025 revenue"}, "bd": {"name": "Breaking Defense", "date": "Mar 2026", "url": "https://breakingdefense.com/2026/03/as-fury-production-starts-anduril-pledging-a-different-production-approach-at-arsenal-1/", "what": "Fury production start at Arsenal-1"}, "lg": {"name": "Lima Groupe", "date": "Oct 2026", "url": "https://www.limagroupe.com/en/blog/anduril-61-billion-autonomous-defence/", "what": "Army framework contract, Fury selection, first Ohio-built Fury"}, "idt": {"name": "Inside Deep Tech", "date": "Oct 2026", "url": "https://www.insidedeeptech.com/anduril-industries-lattice-fury-arsenal-full-guide/", "what": "Fury award, Arsenal-1 figures"}, "mm": {"name": "Manufacturing Mag", "date": "Sep 2026", "url": "https://www.manufacturingmag.com/article/anduril-arsenal-1-pickaway-county-out-hire-defense-primes-ohio", "what": "Arsenal-1 financed ahead of a program of record"}, "sac": {"name": "Sacra", "date": "2026", "url": "https://sacra.com/c/anduril/", "what": "2026 revenue projection, operating-loss estimate"}, "ao": {"name": "Aviation Outlook", "date": "Oct 2026", "url": "https://www.aviationoutlook.com/p/anduril-company-analysis-outlook-report", "what": "Other ceilings, Arsenal-2, export approvals, CCA targets"}, "tmb": {"name": "Tech Market Briefs", "date": "Jul 2026", "url": "https://techmarketbriefs.com/pre-ipo/anduril/", "what": "IVAS transfer, contract list"}, "ok": {"name": "Okara", "date": "Nov 2026", "url": "https://okara.ai/blog/anduril-revenue-growth", "what": "Valuation history, reported $100B talks, 2023 to 2025 revenue"}, "ipo": {"name": "IPO Club", "date": "Oct 2026", "url": "https://www.ipo.club/deals/anduril", "what": "Secondary-market indication"}, "wp": {"name": "Wikipedia", "date": "2026", "url": "https://en.wikipedia.org/wiki/Anduril_Industries", "what": "Headcount, founding"}, "pl": {"name": "Palantir FY2025 results", "date": "Feb 2026", "url": "https://www.businesswire.com/news/home/20260201154946/en/", "what": "Revenue, growth, operating income"}, "plm": {"name": "FAST Graphs", "date": "11 Dec 2026", "url": "https://www.fastgraphs.com/security/pltr", "what": "Palantir market cap"}, "lm": {"name": "Lockheed Martin FY2025 results", "date": "Jan 2026", "url": "https://news.lockheedmartin.com/2026-01-29-Lockheed-Martin-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "what": "Sales, growth, operating profit"}, "lmm": {"name": "The Motley Fool", "date": "4 Dec 2026", "url": "https://www.fool.com/quote/NYSE/LMT", "what": "Lockheed Martin market cap"}}, "sheet": [{"title": "Valuation and capital", "subtitle": "as of Dec 2026", "rows": [{"label": "Post-money valuation", "value": "$61B", "tag": "v", "src": "tc"}, {"label": "Last round", "value": "$5B Series H, May 2026", "tag": "v", "src": "tc"}, {"label": "Prior round", "value": "$2.5B at $30.5B, Jun 2025", "tag": "v", "src": "tc"}, {"label": "Total raised", "value": "$11B+", "tag": "v", "src": "tc"}, {"label": "Value ÷ 2025 revenue", "value": "27.7×", "tag": "v", "src": "tc"}, {"label": "Secondary-implied value", "value": "~$100B, Sep 2026", "tag": "u", "src": "ipo"}, {"label": "Leads, Series H", "value": "Thrive, a16z", "tag": "v", "src": "tc"}]}, {"title": "Operating", "subtitle": "company-reported unless tagged", "rows": [{"label": "2025 revenue", "value": "$2.2B", "tag": "v", "src": "tc"}, {"label": "2024 revenue", "value": "~$1B", "tag": "v", "src": "ok"}, {"label": "2023 revenue", "value": "~$0.5B", "tag": "u", "src": "ok"}, {"label": "2025 growth", "value": ">100%", "tag": "v", "src": "tc"}, {"label": "2026 revenue projection", "value": "~$4.3B", "tag": "u", "src": "sac"}, {"label": "2026 operating loss", "value": "~$1.2B", "tag": "u", "src": "sac"}, {"label": "Employees", "value": "~7,000", "tag": "v", "src": "wp"}]}, {"title": "Contracts", "subtitle": "ceilings, not committed spend", "rows": [{"label": "Army enterprise ceiling", "value": "$20B over 10 yrs", "tag": "v", "src": "lg"}, {"label": "Orders consolidated", "value": "~120", "tag": "v", "src": "lg"}, {"label": "IVAS programme", "value": "$22B", "tag": "v", "src": "tmb"}, {"label": "Fury production award", "value": "17 Jun 2026", "tag": "v", "src": "idt"}, {"label": "First Fury lot", "value": "Depends on FY27 budget", "tag": "v", "src": "lg"}, {"label": "Other reported ceilings", "value": "$1.8B and $2.9B", "tag": "u", "src": "ao"}]}, {"title": "Manufacturing", "subtitle": "Arsenal programme", "rows": [{"label": "Arsenal-1 investment", "value": "~$1B", "tag": "v", "src": "idt"}, {"label": "Floor area", "value": "5M sq ft", "tag": "v", "src": "idt"}, {"label": "Fury production start", "value": "Mar 2026", "tag": "v", "src": "bd"}, {"label": "First Ohio-built Fury", "value": "27 Jul 2026", "tag": "v", "src": "idt"}, {"label": "Rated Fury capacity", "value": "Up to 150 a year", "tag": "u", "src": "idt"}, {"label": "Arsenal-2", "value": "Planned, from 2030", "tag": "u", "src": "ao"}]}], "layers": [{"name": "Customers", "kind": "customers", "status": "built", "role": "Where the money comes from: governments buying defence systems, led by the US military.", "callout": "$20B Army ceiling", "facts": [{"tag": "a", "text": "Almost all revenue comes from governments, so one buyer’s budget caps the whole business."}, {"tag": "v", "text": "The Army merged about 120 separate orders into one 10-year agreement in March 2026, with a ceiling of up to $20B. A ceiling is a maximum, not committed spend.", "src": "lg"}, {"tag": "v", "text": "On 17 June 2026 the Air Force picked Fury for collaborative combat aircraft production, alongside General Atomics. The first lot depends on the 2027 budget.", "src": "lg"}, {"tag": "v", "text": "Took over the Army’s IVAS headset programme from Microsoft, approved in April 2025.", "src": "tmb"}, {"tag": "u", "text": "Other reported ceilings: a $1.8B command-and-control expansion and a $2.9B Navy submarine-components award, plus export approvals for Kuwait and Taiwan.", "src": "ao"}]}, {"name": "Products", "kind": "products", "status": "built", "role": "What Anduril sells: finished autonomous systems rather than custom engineering projects.", "callout": "Fury in production", "facts": [{"tag": "v", "text": "The flagship is Fury (FQ-44A), an uncrewed aircraft built to fly alongside crewed jets.", "src": "idt"}, {"tag": "v", "text": "The range also covers interceptors, counter-drone systems, cruise missiles and undersea vehicles, all built to plug into Lattice.", "src": "bd"}, {"tag": "a", "text": "Anduril funds development itself and sells finished products, instead of billing R&D on cost-plus terms like legacy primes. More risk, in exchange for more margin."}]}, {"name": "Lattice", "kind": "software", "status": "built", "role": "The software layer that connects every sensor and product into one command-and-control system.", "callout": "The connective layer", "facts": [{"tag": "v", "text": "The Army’s $20B agreement centres on Lattice command-and-control software and counter-drone capability.", "src": "lg"}, {"tag": "u", "text": "Reported to lead the Army’s next-generation command-and-control programme.", "src": "idt"}, {"tag": "a", "text": "This is the moat. Each product sold entrenches Lattice, and Lattice makes the next product easier to buy. It is why investors pay more than a hardware multiple."}]}, {"name": "Arsenal factories", "kind": "factory", "status": "built", "role": "Owned, high-volume manufacturing, meant to build hardware faster and cheaper than incumbents.", "callout": "$1B, 5M sq ft", "facts": [{"tag": "v", "text": "Arsenal-1 is a roughly $1B, 5-million-square-foot factory in Pickaway County, near Columbus, Ohio.", "src": "idt"}, {"tag": "v", "text": "Fury production began in March 2026, months ahead of the July plan. The first Ohio-built Fury rolled out in late July 2026.", "src": "bd"}, {"tag": "u", "text": "Rated for up to 150 Fury a year, with interceptor, cruise-missile and classified lines slated to join.", "src": "idt"}, {"tag": "u", "text": "Financed from Anduril’s own balance sheet before a signed program of record. A second factory, Arsenal-2, is planned in Baltimore County.", "src": "mm"}, {"tag": "a", "text": "The bet: volume lowers unit cost enough to undercut incumbents. It only pays off if orders arrive at scale."}]}, {"name": "Capital", "kind": "capital", "status": "built", "role": "The fuel: venture money that pays for factories and development years before contracts pay back.", "callout": "$61B valuation", "facts": [{"tag": "v", "text": "Raised $5B at a $61B valuation in May 2026, led by Thrive Capital and Andreessen Horowitz. More than $11B raised in total.", "src": "tc"}, {"tag": "v", "text": "Valuation path: $14B (Aug 2024), $30.5B (Jun 2025), $61B (May 2026).", "src": "ok"}, {"tag": "v", "text": "2025 revenue was $2.2B, company-reported and unaudited, roughly double 2024.", "src": "tc"}, {"tag": "u", "text": "Sacra estimates a 2026 operating loss of about $1.2B against roughly $4.3B of projected revenue.", "src": "sac"}, {"tag": "u", "text": "Reuters reported talks at around $100B in July 2026. No round had been announced as of October.", "src": "ok"}]}], "comps": {"title": "Priced between a prime and Palantir", "intro": "Value divided by 2025 revenue, on the same basis for all three. Anduril’s figure is a private round price; the others are public market caps.", "rows": [{"name": "Anduril", "sub": "Private, Series H", "value": 61, "valueDate": "May 2026 round", "revenue": 2.2, "growth": ">100%", "margin": "Loss-making", "note": "2026 loss est. ~$1.2B", "focus": true, "src": "tc", "tag": "u"}, {"name": "Palantir", "sub": "Software, NASDAQ: PLTR", "value": 433.3, "valueDate": "11 Dec 2026", "revenue": 4.475, "growth": "56%", "margin": "32%", "src": ["pl", "plm"], "tag": "v"}, {"name": "Lockheed Martin", "sub": "Defence prime, NYSE: LMT", "value": 144.9, "valueDate": "4 Dec 2026", "revenue": 75.048, "growth": "6%", "margin": "10%", "src": ["lm", "lmm"], "tag": "v"}], "analysis": "Investors pay about 15 times Lockheed’s multiple but under a third of Palantir’s. The price says Anduril is more than a hardware company but not yet proven as a software one. Lattice is the bridge between the two.", "fine": "Public market caps move daily and are shown as of the date given. A post-money valuation is not a traded price and usually carries investor protections, so it overstates what common shares would fetch."}, "returns": {"title": "What has to be true for $61B", "intro": "Returns for an investor buying in at the May 2026 round. Pick a scenario, then adjust each assumption.", "baseRevenue": 2.2, "baseYear": 2025, "entryValue": 61, "entryDate": 2026.37, "projection": {"value": 4.3, "label": "~$4.3B projected"}, "presets": {"bear": {"growth": 25, "exitYear": 2031, "multiple": 3, "dilution": 25}, "base": {"growth": 45, "exitYear": 2031, "multiple": 8, "dilution": 15}, "bull": {"growth": 60, "exitYear": 2031, "multiple": 12, "dilution": 10}}, "hints": {"growth": "Roughly doubled each year since 2023.", "exitYear": "When the investor sells, for example at an IPO.", "multiple": "Lockheed near 2×, Palantir near 97×.", "dilution": "Share sold in later rounds."}, "caveat": "Starts from 2025’s company-reported $2.2B and an entry in May 2026. Ignores preferences, fees and illiquidity. Scenarios are illustrative, not forecasts.", "labels": {"dilution": "Dilution before exit"}}, "timeline": {"title": "The valuation ran ahead of revenue", "intro": "Log scale, so equal steps mean equal multiples. Both lines climb steeply, but the gap between them widens.", "unit": "B", "valuation": [{"x": 2019.6, "v": 1, "label": "$1B"}, {"x": 2024.6, "v": 14, "label": "$14B"}, {"x": 2025.43, "v": 30.5, "label": "$30.5B"}, {"x": 2026.37, "v": 61, "label": "$61B"}], "revenue": [{"x": 2023.5, "v": 0.5, "label": "$0.5B"}, {"x": 2024.5, "v": 1, "label": "$1B"}, {"x": 2025.5, "v": 2.2, "label": "$2.2B"}], "projection": [{"x": 2026.5, "v": 4.3, "label": "~$4.3B"}], "annotation": {"x": 2025.9, "top": 52, "bottom": 2.6, "text": "27.7× revenue"}}, "cases": {"title": "Bull case and bear case", "intro": "The arguments an investment committee would weigh, each tagged by how firm the evidence is.", "bull": [{"title": "Programme wins are landing", "text": "Fury moved into Air Force production in June 2026, and the Army consolidated its orders into one 10-year vehicle.", "tag": "v"}, {"title": "Growth has compounded", "text": "Revenue went from about $0.5B in 2023 to $1B in 2024 to $2.2B in 2025.", "tag": "v"}, {"title": "Capacity ahead of demand", "text": "Arsenal-1 is rated for up to 150 Fury a year, and the Air Force is reported to target hundreds of these aircraft by the early 2030s.", "tag": "u"}, {"title": "Software lock-in", "text": "Once Lattice runs a military’s command and control, each additional product is easier to sell and harder to replace.", "tag": "a"}], "bear": [{"title": "One customer, one budget", "text": "Revenue rides on US defence appropriations. The first Fury lot still depends on the 2027 budget.", "tag": "v"}, {"title": "Ceilings are not revenue", "text": "The $20B Army agreement is a ten-year maximum, not committed money.", "tag": "v"}, {"title": "Factories before orders", "text": "Arsenal-1 was financed ahead of a program of record. If orders slip, the fixed costs stay.", "tag": "u"}, {"title": "Heavy burn", "text": "An estimated $1.2B operating loss in 2026 keeps the company dependent on capital markets.", "tag": "u"}, {"title": "Priced for perfection", "text": "27.7× revenue assumes software-like economics from a business that still mostly ships hardware.", "tag": "a"}]}, "gaps": ["Audited financials. 2025 revenue is company-reported and unaudited.", "Gross margin and cash balance: not disclosed anywhere found.", "Revenue split between software (Lattice) and hardware, which drives the right multiple.", "Obligated value of the Army agreement, as opposed to its ceiling.", "Terms of the Series H, such as liquidation preferences."]}, {"schemaVersion": 1, "key": "fieldbook", "name": "Fieldbook", "mode": "early", "switchLabel": "Pre-launch example", "researched": "14 Dec 2026", "currency": "£", "lede": "A pre-launch app that lets UK tradespeople keep their books by voice from the van and file the new quarterly tax updates automatically. What exists, what is only assumed, and what to test first.", "stamp": {"title": "Fieldbook (example)", "body": "Pre-product, raising a £400k pre-seed. Two founders, Manchester. Teardown built from a founder interview plus web research, 14 Dec 2026."}, "note": "Fieldbook is a made-up company, used to show how the skill handles a startup that does not exist yet. Its founder inputs are invented. The market, competitor and benchmark figures are real and sourced.", "footer": "A prototype output of the Startup Teardown skill, for an invented example company. Not investment advice. Benchmarks are mostly US or cross-industry and are a starting point, not a substitute for the founder’s own data.", "sources": {"mtd": {"name": "GOV.UK, first quarterly updates", "date": "2026", "url": "https://gov.uk/government/news/436000-sole-traders-and-landlords-make-their-tax-digital", "what": "MTD live since April 2026, sign-ups, updates sent, thresholds"}, "mtd864": {"name": "GOV.UK, 864,000 face new rules", "date": "Feb 2026", "url": "https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months", "what": "First-wave size, recognised software requirement"}, "mtd20": {"name": "GOV.UK, £20,000 threshold", "date": "Mar 2026", "url": "https://www.gov.uk/government/publications/making-tax-digital-for-income-tax-self-assessment-reducing-the-mandation-threshold-from-30000-to-20000-from-april-2028/reduction-of-the-mandation-threshold-from-30000-to-20000-from-april-2028", "what": "April 2028 extension, about 970,000 more"}, "litrg": {"name": "LITRG", "date": "2025", "url": "https://www.litrg.org.uk/press-release/litrg-new-hmrc-figures-show-scale-mtd-challenge", "what": "About 216,000 unrepresented in the first wave"}, "bcis": {"name": "BCIS, from ONS EMP14", "date": "Q3 2026", "url": "https://bcis.co.uk/news/latest-construction-workforce-figures/", "what": "Self-employed construction workers"}, "ctc": {"name": "Compare the Cloud", "date": "2026", "url": "https://comparethecloud.net/articles/sage-50-vs-quickbooks-vs-freeagent-uk-sole-traders-self-assessment", "what": "FreeAgent and QuickBooks prices"}, "sb": {"name": "Simply Business", "date": "Apr 2026", "url": "https://www.simplybusiness.co.uk/knowledge/business-tax/best-small-business-accounting-software-uk/", "what": "Prices, Coconut CIS support, QuickFile, bank bundles"}, "bs": {"name": "ByteStart", "date": "2026", "url": "https://www.bytestart.co.uk/?p=845", "what": "FreeAgent free with partner banks"}, "fif": {"name": "Freedom Isn’t Free", "date": "2026", "url": "https://freedomisntfree.co.uk/compare/accounting-software", "what": "Coconut and QuickBooks entry prices"}, "sx": {"name": "ScaleXP, citing Optifai", "date": "Apr 2026", "url": "https://www.scalexp.com/saas-metrics-library/customer-churn.md", "what": "SMB monthly logo churn about 4.2%"}, "bm": {"name": "Baremetrics", "date": "Oct 2026", "url": "https://baremetrics.com/blog/saas-financial-benchmarks-by-baremetrics", "what": "3 to 5% good SMB churn; observed 5.8 to 8.4%"}, "wf": {"name": "We Are Founders", "date": "Feb 2026", "url": "https://www.wearefounders.uk/saas-churn-rates-and-customer-acquisition-costs-by-industry-2025-data/", "what": "Small-business CAC range, low confidence"}, "c1": {"name": "Carta, State of Pre-Seed Q2 2026", "date": "Aug 2026", "url": "https://carta.com/data/state-of-pre-seed-q2-2026-full-report/", "what": "Average pre-seed instrument $276k (US)"}, "c2": {"name": "Carta, the disappearing middle", "date": "Mar 2026", "url": "https://carta.com/data/disappearing-middle-pre-seed-market/", "what": "35% of US pre-seed rounds under $250k"}, "ss": {"name": "SaaStr on Carta Q3 2026", "date": "Nov 2026", "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/", "what": "664 days from seed to Series A (US)"}}, "sheet": [{"title": "Company", "subtitle": "founder interview", "rows": [{"label": "Stage", "value": "Pre-product", "tag": "f"}, {"label": "Founded", "value": "2026, Manchester", "tag": "f"}, {"label": "Team", "value": "2 co-founders", "tag": "f"}, {"label": "Launch target", "value": "Apr 2027", "tag": "f"}, {"label": "Price", "value": "£14 a month", "tag": "f"}]}, {"title": "Evidence so far", "subtitle": "what exists today", "rows": [{"label": "Customer interviews", "value": "31", "tag": "f"}, {"label": "Waitlist", "value": "212", "tag": "f"}, {"label": "Paying customers", "value": "0", "tag": "f"}, {"label": "Pre-orders", "value": "0", "tag": "f"}, {"label": "Distribution pilots", "value": "1 agreed, 0 run", "tag": "f"}]}, {"title": "Raise", "subtitle": "pre-seed", "rows": [{"label": "Raising", "value": "£400k", "tag": "f"}, {"label": "Valuation cap", "value": "£4M", "tag": "f"}, {"label": "Founder dilution", "value": "~10%", "tag": "a"}, {"label": "Fixed burn", "value": "£22k a month", "tag": "f"}, {"label": "Runway from launch, at plan", "value": "19 months", "tag": "a"}, {"label": "Avg US pre-seed instrument", "value": "$276k", "tag": "b", "src": "c1", "fit": "partial", "fitNote": "US data, not UK"}]}, {"title": "Unit economics", "subtitle": "at founder plan", "rows": [{"label": "Target CAC", "value": "£60", "tag": "f"}, {"label": "Assumed churn", "value": "5% a month", "tag": "f"}, {"label": "SMB churn benchmark", "value": "~4.2% a month", "tag": "b", "src": "sx", "fit": "partial", "fitNote": "software sold to small businesses, not micro-businesses"}, {"label": "Lifetime value", "value": "£224", "tag": "a"}, {"label": "Lifetime value ÷ CAC", "value": "3.7×", "tag": "a"}, {"label": "CAC payback", "value": "5.4 months", "tag": "a"}]}, {"title": "Market", "subtitle": "UK, official figures", "wide": true, "rows": [{"label": "Making Tax Digital wave 1 (over £50k)", "value": "~864k people", "tag": "v", "src": "mtd864"}, {"label": "Wave 1 with no agent", "value": "~216k", "tag": "v", "src": "litrg"}, {"label": "Next threshold", "value": "£30k from Apr 2027", "tag": "v", "src": "mtd"}, {"label": "Added at £20k, Apr 2028", "value": "~970k", "tag": "v", "src": "mtd20"}, {"label": "First quarterly updates sent", "value": "436k+", "tag": "v", "src": "mtd"}, {"label": "Self-employed in construction", "value": "~735k", "tag": "v", "src": "bcis"}, {"label": "Max revenue pool, all UK self-employed construction", "value": "~£123M a year", "tag": "a"}]}], "layers": [{"name": "Customer and problem", "kind": "customers", "status": "progress", "role": "Who has the pain and why now: self-employed tradespeople pushed into quarterly digital tax reporting by law.", "callout": "~864k in wave 1", "facts": [{"tag": "f", "text": "Target: self-employed tradespeople with income over £30k, who join Making Tax Digital in April 2027."}, {"tag": "v", "text": "Making Tax Digital for Income Tax has been mandatory since April 2026 for sole traders and landlords over £50k. The threshold drops to £30k in April 2027 and £20k in April 2028.", "src": "mtd"}, {"tag": "v", "text": "About 864,000 people were expected in the first wave. About 216,000 of them have no accountant or agent.", "src": "litrg"}, {"tag": "v", "text": "About 735,000 people are self-employed in UK construction, more than any other industry, though the number fell 2.7% in the year to Q3 2026.", "src": "bcis"}, {"tag": "f", "text": "31 interviews so far. The most common complaint: receipts lost in the van and paperwork done late at night."}, {"tag": "a", "text": "The pain is real and legally mandated, which is rare. But the law requires recognised software, not this software."}]}, {"name": "Product", "kind": "app", "status": "progress", "role": "A voice-first app: log jobs and costs by speaking, photograph receipts, send quarterly updates automatically.", "callout": "MVP in build", "facts": [{"tag": "f", "text": "MVP in build, with launch targeted for April 2027 to meet the second wave."}, {"tag": "v", "text": "Quarterly updates must be sent through recognised software.", "src": "mtd864"}, {"tag": "a", "text": "Getting onto HMRC’s recognised list gates the whole launch. Start that before polishing features."}, {"tag": "a", "text": "The wedge is a workflow built for the van rather than the desk. It is easy for a funded incumbent to copy, so the moat has to come from distribution."}]}, {"name": "Distribution", "kind": "funnel", "status": "assumed", "role": "How customers will be reached: trade merchant counters, accountant referrals and trades creators online.", "callout": "£60 target CAC", "facts": [{"tag": "f", "text": "Plan: sign-ups at trade merchant counters, accountant referrals, and trades creators on TikTok and YouTube."}, {"tag": "f", "text": "One merchant branch has agreed to a two-week counter pilot."}, {"tag": "v", "text": "Banks bundle accounting software: FreeAgent is free for NatWest, RBS, Ulster Bank and Mettle business customers.", "src": "bs"}, {"tag": "b", "text": "Small-business software customers typically cost $100 to $400 to acquire. Low-confidence source.", "src": "wf", "fit": "poor", "fitNote": "US, all industries, single low-quality source"}, {"tag": "a", "text": "A £60 CAC sits well below typical benchmarks. It is the number most likely to be wrong, and the one the pilot must test."}]}, {"name": "Unit economics", "kind": "economics", "status": "assumed", "role": "Whether each customer is worth more than they cost to win and serve.", "callout": "LTV ÷ CAC 3.7× on plan", "facts": [{"tag": "f", "text": "Price £14 a month, target CAC £60, assumed churn 5% a month."}, {"tag": "b", "text": "Median monthly logo churn for software sold to small businesses is about 4.2%.", "src": "sx", "fit": "partial", "fitNote": "small businesses, not sole traders"}, {"tag": "b", "text": "Baremetrics calls 3 to 5% a month good for small-business software, but its observed cohorts run 5.8 to 8.4%.", "src": "bm", "fit": "partial", "fitNote": "cross-industry subscription data"}, {"tag": "a", "text": "At plan, the average customer stays about 20 months and is worth about £224 in gross profit, 3.7 times the target CAC."}, {"tag": "a", "text": "Seasonal work and failing sole traders push churn up. Annual plans are the main defence."}]}, {"name": "Team and capital", "kind": "team", "status": "progress", "role": "Who is building it and how long the money lasts.", "callout": "Raising £400k", "facts": [{"tag": "f", "text": "Two co-founders: a former electrician, who brings the customer insight, and a software engineer."}, {"tag": "f", "text": "Raising £400k at a £4M valuation cap, with planned fixed burn of £22k a month."}, {"tag": "a", "text": "UK angels usually expect SEIS or EIS tax relief, which a standard US SAFE generally does not qualify for. UK founders typically use an advance subscription agreement instead."}, {"tag": "b", "text": "In the US, the average pre-seed instrument was $276k in Q2 2026, and 35% of pre-seed rounds were under $250k.", "src": ["c1", "c2"], "fit": "partial", "fitNote": "US market; UK rounds use SEIS/EIS"}, {"tag": "b", "text": "Median time from seed to Series A was 664 days in Q3 2026 (US data).", "src": "ss", "fit": "partial", "fitNote": "US market, all sectors"}]}], "readiness": {"items": [{"label": "Problem evidence", "score": 3, "note": "31 interviews and a legal mandate. Missing: proof people will pay."}, {"label": "Why now", "score": 4, "note": "A dated, government-set deadline in April 2027."}, {"label": "Team–market fit", "score": 3, "note": "Ex-electrician co-founder. No commercial or sales hire yet."}, {"label": "Traction", "score": 1, "note": "Waitlist only. No paying customers or pre-orders."}, {"label": "Distribution proof", "score": 1, "note": "One pilot agreed, none run."}, {"label": "Defensibility", "score": 1, "note": "Workflow is copyable; free incumbents are well funded."}]}, "unit": {"title": "Unit economics and runway", "intro": "A month-by-month model from launch. Start from the founder’s plan, then switch to benchmark-adjusted inputs to see how fragile it is.", "plan": {"price": 14, "churn": 5, "cac": 60, "gm": 80, "adds": 40, "grow": 12, "burn": 22, "cash": 400}, "bench": {"price": 14, "churn": 7, "cac": 200, "gm": 75, "adds": 40, "grow": 8, "burn": 22, "cash": 400}, "hints": {"price": "Founder input.", "churn": "SMB software median about 4.2%; micro-businesses run higher.", "cac": "Small-business benchmarks run $100 to $400.", "gm": "After hosting, AI and filing costs.", "adds": "Waitlist conversion plus first channel.", "grow": "Month-on-month.", "burn": "Salaries and running costs, excluding acquisition.", "cash": "Pre-seed round at close."}, "seedArr": 250000, "caveat": "Acquisition spend is new customers × CAC, on top of fixed burn. No VAT, tax credits or further raises. A planning tool, not a forecast."}, "rivals": {"title": "The competition is mostly free", "intro": "Recognised tools a tradesperson could use for quarterly updates today, with entry prices from comparison sites. Prices differ between sources and change often.", "rows": [{"name": "FreeAgent", "price": "£19 + VAT", "priceNum": 19, "freeRoute": "Free with NatWest, RBS, Ulster Bank or Mettle business accounts", "builtFor": "Freelancers and small businesses", "note": "The bank bundle is the real threat", "tag": "v", "src": ["bs", "ctc"]}, {"name": "QuickBooks Sole Trader", "price": "£10 + VAT", "priceNum": 10, "freeRoute": "Introductory discount only", "builtFor": "Sole traders, general", "note": "Cheapest big-name paid plan", "tag": "v", "src": ["sb", "ctc"]}, {"name": "Coconut", "price": "£10 to £22, by plan", "priceNum": 16, "freeRoute": "None found", "builtFor": "Self-employed, including CIS subcontractors", "note": "Closest to Fieldbook’s niche", "tag": "u", "src": ["sb", "fif"]}, {"name": "QuickFile", "price": "Free", "priceNum": 0, "freeRoute": "Free", "builtFor": "Small businesses, general", "note": "Recognised and free", "tag": "u", "src": "sb"}, {"name": "Fieldbook (plan)", "price": "£14", "priceNum": 14, "freeRoute": "None", "builtFor": "Tradespeople, voice-first", "note": "Must beat free on workflow", "tag": "f", "isSubject": true}], "analysis": "Fieldbook can’t win on price or on compliance, because both are already free once bank bundles are counted. It has to win on the workflow in the van and on reaching tradespeople where incumbents don’t, such as merchant counters."}, "risks": {"title": "Riskiest assumptions, and how to test each this month", "intro": "Ordered by how much of the plan collapses if the assumption is wrong. Each test is cheap enough to run before raising.", "items": [{"title": "Tradespeople will pay when free tools exist", "text": "Free recognised software and bank bundles cover the legal requirement already.", "tag": "a", "test": "Sell annual pre-orders at £120 to the waitlist. Aim for at least 10% conversion within two weeks."}, {"title": "Merchant counters can acquire customers for about £60", "text": "The plan’s CAC is below every benchmark found.", "tag": "a", "test": "Run the agreed counter pilot. Count sign-ups per staffed hour and work out the true cost of each."}, {"title": "Voice capture works on site", "text": "Noisy vans, accents and trade jargon could make voice logging unreliable.", "tag": "f", "test": "Run a concierge test: 10 tradespeople log by voice for two weeks while a person transcribes behind the scenes."}, {"title": "Churn stays at or below 5% a month", "text": "Micro-business churn often runs higher than the SMB median, and trades work is seasonal.", "tag": "b", "test": "Offer an annual plan from day one and track how many pilot users are still active at month three."}, {"title": "HMRC recognition arrives before April 2027", "text": "Without it, the product cannot meet the legal requirement it is sold on.", "tag": "v", "test": "Start the recognition process now and ask HMRC for current timelines. Treat it as the critical path."}]}, "interview": [{"q": "What are you building, in one sentence?", "a": "Voice-first bookkeeping and quarterly tax filing for UK tradespeople."}, {"q": "Who is the first customer?", "a": "Self-employed trades earning over £30k, joining MTD in April 2027."}, {"q": "What exists today?", "a": "MVP in build; 31 interviews; 212 on the waitlist."}, {"q": "Price and business model?", "a": "£14 a month subscription."}, {"q": "How will you reach customers?", "a": "Merchant counters, accountant referrals, trades creators."}, {"q": "Expected cost to acquire a customer?", "a": "About £60."}, {"q": "Team?", "a": "Ex-electrician and a software engineer."}, {"q": "Raise, terms and monthly burn?", "a": "£400k at a £4M cap; £22k a month."}, {"q": "Gross margin estimate?", "a": "Not known. Benchmark of 75–80% used."}], "gaps": ["Gross margin: the founder had no estimate, so a benchmark is used.", "Any UK-specific churn or acquisition-cost benchmark for sole-trader software. US and cross-industry figures are used and flagged.", "HMRC’s current timeline for recognising new software.", "How many first-wave tradespeople have already chosen software, and which."]}];
+</script>
+<script>
+(function(){
+'use strict';
+const ALL = Array.isArray(TEARDOWN_DATA) ? TEARDOWN_DATA : [TEARDOWN_DATA];
+const TAGS = {v:'Verified', u:'Unconfirmed', f:'Founder input', b:'Benchmark', a:'Analysis'};
+const TAG_ORDER = ['v','u','f','b','a'];
+const TAG_VAR = {v:'--verified', u:'--unconfirmed', f:'--founder', b:'--bench', a:'--analysis'};
+const STATE_TEXT = {built:'In place', progress:'In progress', assumed:'Untested assumption'};
+const $ = id => document.getElementById(id);
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (n,a,p)=>{ const e = document.createElementNS(NS,n); for (const k in a) e.setAttribute(k,a[k]); if (p) p.appendChild(e); return e; };
+const tagEl = t => make('span','tag t-'+t, TAGS[t] || t);
+let C = ALL[0], current = 0;
+const srcKeys = x => (Array.isArray(x) ? x : x ? [x] : []).filter(k => C.sources && C.sources[k]);
+const srcOf = x => { const k = srcKeys(x)[0]; return k ? C.sources[k] : null; };
+const srcLinks = (x, el, sep) => { srcKeys(x).forEach((k,i)=>{ if (i) el.append(document.createTextNode(sep || '; ')); el.append(srcLink(C.sources[k])); if (sep === undefined) el.append(document.createTextNode(', '+C.sources[k].date)); }); };
+const srcLink = S => { const a = make('a',null,S.name); a.href = S.url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const cur = () => C.currency || '$';
+const money = (n) => { const a = Math.abs(n), sg = n < 0 ? '-' : '', c = cur(); return sg + (a >= 1e9 ? `${c}${(a/1e9).toFixed(1)}B` : a >= 1e6 ? `${c}${(a/1e6).toFixed(2)}M` : a >= 1e4 ? `${c}${Math.round(a/1000)}k` : `${c}${Math.round(a).toLocaleString('en-GB')}`); };
+const bn = b => `${cur()}${b >= 1000 ? (b/1000).toFixed(2)+'T' : b >= 100 ? b.toFixed(0)+'B' : b.toFixed(1)+'B'}`;
+function setFields(sec, obj, defaults){
+  sec.querySelectorAll('[data-f]').forEach(el=>{ const k = el.dataset.f; const v = (obj && obj[k] != null) ? obj[k] : (defaults && defaults[k]) || ''; el.textContent = ''; if (k==='analysis' && v){ el.append(tagEl('a'), document.createTextNode(' '+v)); } else el.textContent = v; el.hidden = !v; });
+  sec.querySelectorAll('[data-h]').forEach(el=>{ const v = obj && obj.hints && obj.hints[el.dataset.h]; el.textContent = v || ''; });
+}
+function fitNote(item){ if (!item.fit || item.tag !== 'b') return null; const n = make('span','fit'+(item.fit==='poor'?' poor':''), `Benchmark fit: ${item.fit}${item.fitNote ? '. '+item.fitNote : ''}`); return n; }
+
+/* ---------- header, legend, sheet ---------- */
+function renderHeader(){
+  $('brand-sub').textContent = C.mode === 'early' ? 'pre-launch teardown' : 'company teardown';
+  $('h-name').textContent = C.name + ',';
+  $('h-lede').textContent = C.lede || '';
+  const st = $('h-stamp'); st.innerHTML = ''; if (C.stamp){ st.append(make('b',null,C.stamp.title), document.createTextNode(C.stamp.body)); }
+  const note = $('h-note'); note.hidden = !C.note; note.textContent = C.note || '';
+  $('status-key').hidden = C.mode !== 'early';
+  $('foot').textContent = C.footer || 'Generated by the Startup Teardown skill. Not investment advice. Check the sources before relying on any figure.';
+  document.title = `${C.name}, taken apart — Startup Teardown`;
+  const nav = $('modes'); nav.innerHTML = ''; nav.hidden = ALL.length < 2;
+  ALL.forEach(d=>{ const a = make('a'); a.href = '#'+d.key; a.append(make('b',null,d.name), make('small',null,d.switchLabel || (d.mode==='early'?'Early stage':'Company'))); a.setAttribute('aria-current', d===C ? 'page' : 'false'); nav.append(a); });
+}
+function usedTags(){ const s = new Set(); (C.sheet||[]).forEach(g=>g.rows.forEach(r=>s.add(r.tag))); (C.layers||[]).forEach(l=>l.facts.forEach(f=>s.add(f.tag))); return TAG_ORDER.filter(t=>s.has(t)); }
+function renderLegend(){
+  const L = $('legend'); L.innerHTML = '';
+  usedTags().forEach(t=>L.append(tagEl(t)));
+  const parts = { v:'Verified: company-disclosed, filed, or reported by several independent outlets.', u:'Unconfirmed: one source or a third-party estimate.', f:'Founder input: what the founder said, not checked.', b:'Benchmark: an industry typical, not this company. Hollow dots mark a weak fit.', a:'Analysis: the teardown’s own reasoning.' };
+  L.append(make('span',null, usedTags().map(t=>parts[t]).join(' ')));
+}
+function renderSheet(){
+  const S = $('sheet'); S.innerHTML = '';
+  (C.sheet||[]).forEach(g=>{
+    const d = make('div','grp'+(g.wide?' wide':'')); const h = make('h3',null,g.title); if (g.subtitle) h.append(make('span',null,g.subtitle)); d.append(h);
+    const dl = make('dl');
+    g.rows.forEach(r=>{
+      const row = make('div','row'), dd = make('dd'), S2 = srcOf(r.src);
+      if (S2){ const a = srcLink(S2); a.textContent = r.value; a.title = `${S2.name}, ${S2.date}`; dd.append(a); } else dd.textContent = r.value;
+      const weak = r.tag==='b' && (r.fit==='partial' || r.fit==='poor');
+      const dot = make('span','dot t-'+r.tag+(weak?' hollow':'')); const lab = TAGS[r.tag] + (r.fit && r.tag==='b' ? `, ${r.fit} fit${r.fitNote? ': '+r.fitNote:''}` : '');
+      dot.title = lab; dot.setAttribute('role','img'); dot.setAttribute('aria-label', lab);
+      row.append(make('dt',null,r.label), dd, dot); dl.append(row);
+    });
+    d.append(dl); S.append(d);
+  });
+}
+
+/* ---------- layer detail ---------- */
+const layerListeners = [];
+function select(i){
+  current = i; const L = C.layers[i];
+  $('p-index').textContent = `Layer ${i+1} of ${C.layers.length}`;
+  $('p-title').textContent = L.name;
+  const st = $('p-state'); st.className = 'state s-'+(L.status||'built'); st.textContent = C.mode==='early' ? STATE_TEXT[L.status||'built'] : '';
+  $('p-role').textContent = L.role || '';
+  const ul = $('p-facts'); ul.innerHTML = '';
+  L.facts.forEach(f=>{
+    const li = make('li'), body = make('span', null, f.text);
+    if (srcKeys(f.src).length){ const sp = make('span','src'); srcLinks(f.src, sp); body.append(sp); }
+    const fn = fitNote(f); if (fn) body.append(fn);
+    li.append(tagEl(f.tag), body); ul.append(li);
+  });
+  $('prev').disabled = i===0; $('next').disabled = i===C.layers.length-1;
+  layerListeners.forEach(fn=>fn(i));
+}
+$('prev').addEventListener('click',()=>select(Math.max(0,current-1)));
+$('next').addEventListener('click',()=>select(Math.min(C.layers.length-1,current+1)));
+
+/* ---------- 3D ---------- */
+const View = (function(){
+  if (!window.THREE) return null;
+  const stage = $('stage'), canvas = $('gl'); let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true}); } catch(e){ return null; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9590, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(6,12,8); scene.add(sun);
+  const S = 6, TH = 0.32, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = () => { const cs = getComputedStyle(document.documentElement); const g = n => cs.getPropertyValue(n).trim(); return {plate:g('--plate'), detail:g('--detail'), ink:g('--ink'), ink2:g('--ink-2'), line:g('--line'), accent:g('--verified'), accentBg:g('--verified-bg'), warn:g('--unconfirmed')}; };
+  let groups = [], pick = [], mats = [], layers = [];
+  const axisMat = new THREE.LineDashedMaterial({dashSize:.18, gapSize:.22}), axes = [];
+  [[-S/2,-S/2],[S/2,-S/2],[S/2,S/2],[-S/2,S/2]].forEach(([x,z])=>{ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,0,z), new THREE.Vector3(x,1,z)]), axisMat); scene.add(l); axes.push(l); });
+
+  const KINDS = {
+    customers(add, line, ring){ [[-1.5,-1.2],[1.6,-1.0],[0,1.7]].forEach(([x,z],n)=>{ const h = .22+n*.12; add(new THREE.CylinderGeometry(.55,.55,h,40), x, h/2, z); ring(x,z,.85); }); line([[-1.5,.05,-1.2],[1.6,.05,-1.0],[0,.05,1.7],[-1.5,.05,-1.2]]); },
+    products(add){ [.95,.5,.7,.4,.6,.35].forEach((h,n)=> add(new THREE.BoxGeometry(1.05,h,1.15), -1.75+(n%3)*1.75, h/2, n<3?-.9:1.0)); },
+    software(add, line){ const n=5, st=1.15, o=-(n-1)*st/2; for (let a=0;a<n;a++) for (let b=0;b<n;b++) add(new THREE.SphereGeometry(.09,16,12), o+a*st, .12, o+b*st); for (let a=0;a<n;a++){ line([[o,.12,o+a*st],[-o,.12,o+a*st]]); line([[o+a*st,.12,o],[o+a*st,.12,-o]]); } line([[o,.12,o],[-o,.12,-o]]); line([[-o,.12,o],[o,.12,-o]]); add(new THREE.CylinderGeometry(.32,.32,.5,6), 0, .25, 0); },
+    factory(add){ for (let r=0;r<4;r++){ const z=-1.9+r*1.27; add(new THREE.BoxGeometry(4.8,.34,.9), 0, .17, z); for (let t=0;t<6;t++) add(new THREE.BoxGeometry(.06,.26,.9).rotateZ(.55), -2.0+t*.8, .45, z); } },
+    capital(add){ [[-1.7,2],[0,4],[1.7,8]].forEach(([x,c])=>{ for (let n=0;n<c;n++) add(new THREE.CylinderGeometry(.62,.62,.09,48), x, .05+n*.13, .2); }); },
+    app(add){ add(new THREE.BoxGeometry(1.5,.16,2.8), -.9, .08, 0); add(new THREE.BoxGeometry(1.2,.05,2.3), -.9, .185, 0); add(new THREE.CylinderGeometry(.22,.22,.9,24), 1.4, .45, -.7); add(new THREE.SphereGeometry(.3,24,16), 1.4, 1.05, -.7); add(new THREE.BoxGeometry(1.1,.08,1.4), 1.5, .04, 1.1); },
+    funnel(add){ [[2.2,.25],[1.6,.25],[1.05,.25],[.6,.25]].forEach(([r,h],n)=> add(new THREE.CylinderGeometry(r, r*.82, h, 48, 1, true), 0, h/2+n*.32, 0)); [[-2.2,-2],[2.2,-2],[-2.3,1.9]].forEach(([x,z])=> add(new THREE.ConeGeometry(.28,.6,24), x, .3, z)); },
+    economics(add, line){ [.35,.6,.9,1.3,1.8].forEach((h,n)=> add(new THREE.BoxGeometry(.7,h,.7), -2+n, h/2, .4)); line([[-2.4,.02,-1.4],[2.4,.02,-1.4]]); },
+    team(add){ [-1.7,-.6].forEach(x=>{ add(new THREE.CylinderGeometry(.32,.45,.8,32), x, .4, -.6); add(new THREE.SphereGeometry(.3,24,16), x, 1.1, -.6); }); for (let n=0;n<4;n++) add(new THREE.CylinderGeometry(.62,.62,.09,48), 1.5, .05+n*.13, .6); },
+    marketplace(add, line){ const L=[[-2,-1.6],[-2,0],[-2,1.6]], R=[[2,-1.6],[2,0],[2,1.6]]; L.forEach(([x,z])=>add(new THREE.CylinderGeometry(.4,.4,.3,32), x, .15, z)); R.forEach(([x,z])=>add(new THREE.BoxGeometry(.7,.3,.7), x, .15, z)); add(new THREE.CylinderGeometry(.7,.7,.6,6), 0, .3, 0); L.concat(R).forEach(([x,z])=>line([[x,.2,z],[0,.3,0]])); },
+    data(add){ [0,1,2,3].forEach(n=>add(new THREE.CylinderGeometry(1.1,1.1,.28,48), -1.2, .16+n*.36, 0)); [[1.6,-1],[1.6,.4],[1.6,1.8]].forEach(([x,z])=>add(new THREE.BoxGeometry(1.2,.12,.9), x, .06, z)); },
+    network(add, line){ const pts=[[0,0],[-2,-1.5],[2,-1.4],[-1.8,1.6],[2.1,1.5],[0,2.2],[0,-2.2]]; pts.forEach(([x,z],n)=>add(new THREE.SphereGeometry(n?.22:.45,24,16), x, n?.22:.45, z)); pts.slice(1).forEach(([x,z])=>line([[0,.4,0],[x,.22,z]])); line([[-2,.22,-1.5],[-1.8,.22,1.6]]); line([[2,.22,-1.4],[2.1,.22,1.5]]); },
+    stores(add){ [[-1.8,-1.3],[0,-1.3],[1.8,-1.3],[-.9,1.2],[.9,1.2]].forEach(([x,z])=>{ add(new THREE.BoxGeometry(1.2,.6,1), x, .3, z); add(new THREE.BoxGeometry(1.3,.08,.5).rotateX(.25), x, .72, z+.35); }); }
+  };
+  KINDS.lattice = KINDS.software; KINDS.arsenal = KINDS.factory; KINDS.phone = KINDS.app; KINDS.bars = KINDS.economics;
+
+  function dispose(){ groups.forEach(g=>{ g.traverse(o=>{ if (o.geometry) o.geometry.dispose(); }); scene.remove(g); }); mats.forEach(m=>Object.values(m).forEach(x=>x && x.dispose && x.dispose())); groups = []; pick = []; mats = []; }
+  function build(list){
+    dispose(); layers = list;
+    list.forEach((L,i)=>{
+      const ghost = L.status==='assumed', half = L.status==='progress', g = new THREE.Group();
+      const plateMat = new THREE.MeshStandardMaterial({roughness:.9, metalness:0, transparent:true, opacity:ghost?.14:1, depthWrite:!ghost, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+      const detMat = new THREE.MeshStandardMaterial({roughness:.75, metalness:.05, transparent:ghost||half, opacity:ghost?.12:half?.55:1, depthWrite:!ghost, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+      const edgeMat = ghost ? new THREE.LineDashedMaterial({dashSize:.14, gapSize:.12}) : new THREE.LineBasicMaterial();
+      const detEdge = ghost ? new THREE.LineDashedMaterial({dashSize:.08, gapSize:.08}) : new THREE.LineBasicMaterial({transparent:half, opacity:half?.7:1});
+      const accentLine = new THREE.LineBasicMaterial({transparent:true, opacity:ghost?.4:1});
+      mats.push({plateMat, detMat, edgeMat, detEdge, accentLine});
+      const edgeOf = (mesh, mat) => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 25), mat); e.position.copy(mesh.position); e.rotation.copy(mesh.rotation); if (ghost) e.computeLineDistances(); return e; };
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(S,TH,S), plateMat); slab.userData.i = i; pick.push(slab); g.add(slab, edgeOf(slab, edgeMat));
+      const top = TH/2;
+      const add = (geo,x,y,z) => { const m = new THREE.Mesh(geo, detMat); m.position.set(x, top+y, z); m.userData.i = i; pick.push(m); g.add(m, edgeOf(m, detEdge)); return m; };
+      const line = pts => g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(p[0], top+p[1], p[2]))), accentLine));
+      const ring = (x,z,r) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r,.025,8,64), detMat); m.rotation.x = Math.PI/2; m.position.set(x, top+.03, z); g.add(m); };
+      (KINDS[L.kind] || KINDS.products)(add, line, ring);
+      scene.add(g); groups.push(g);
+    });
+    buildLabels(); applyTheme();
+  }
+  function applyTheme(){
+    const c = css();
+    mats.forEach((m,i)=>{ const on = i===current, ghost = layers[i] && layers[i].status==='assumed';
+      m.plateMat.color.set(on ? c.accentBg : c.plate); m.detMat.color.set(on ? c.accent : c.detail);
+      m.edgeMat.color.set(on ? c.accent : ghost ? c.warn : c.ink); m.detEdge.color.set(on ? c.accent : ghost ? c.warn : c.ink);
+      m.accentLine.color.set(on ? c.accent : c.ink2); m.plateMat.opacity = ghost ? (on ? .3 : .14) : 1; });
+    axisMat.color.set(c.line);
+  }
+  const labelsEl = $('labels'), leaders = $('leaders'); let labelEls = [], leaderEls = [];
+  function buildLabels(){
+    labelsEl.innerHTML = ''; leaders.innerHTML = ''; labelEls = []; leaderEls = [];
+    layers.forEach((L,i)=>{
+      const b = make('button','hud-label'); b.type = 'button'; b.append(make('b',null,L.name), make('span',null,L.callout||''));
+      if (C.mode==='early') b.append(make('em','s-'+(L.status||'built'), STATE_TEXT[L.status||'built']));
+      b.addEventListener('click',()=>{ auto = false; select(i); }); labelsEl.append(b); labelEls.push(b);
+      const g = sv('g',{},leaders); leaderEls.push({g, ln:sv('line',{},g), dot:sv('circle',{r:3},g)});
+    });
+  }
+  let az = .72, el = .42, spread = reduce ? 2.1 : .45, targetSpread = 2.1, auto = !reduce, W = 1, H = 1;
+  const spreadInput = $('spread');
+  spreadInput.addEventListener('input',()=>{ targetSpread = +spreadInput.value; auto = false; });
+  $('reset').addEventListener('click',()=>{ az = .72; el = .42; targetSpread = 2.1; spreadInput.value = 2.1; });
+  function explode(){ if (!reduce) spread = .45; targetSpread = +spreadInput.value; }
+  function resize(){ const r = stage.getBoundingClientRect(); W = Math.max(1,r.width); H = Math.max(1,r.height); renderer.setSize(W,H,false); camera.aspect = W/H; camera.updateProjectionMatrix(); leaders.setAttribute('viewBox',`0 0 ${W} ${H}`); }
+  new ResizeObserver(resize).observe(stage); resize();
+  let down = null; const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function hit(e){ const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(pick,false)[0]; return h ? h.object.userData.i : -1; }
+  canvas.addEventListener('pointerdown', e=>{ down = {x:e.clientX, y:e.clientY, az, el, moved:false, id:e.pointerId}; });
+  canvas.addEventListener('pointermove', e=>{
+    if (down){ const dx = e.clientX-down.x, dy = e.clientY-down.y;
+      if (!down.moved && Math.abs(dx) > 5 && Math.abs(dx) > Math.abs(dy)){ down.moved = true; canvas.setPointerCapture(down.id); canvas.classList.add('dragging'); auto = false; }
+      if (down.moved){ az = down.az - dx*.008; el = Math.min(1.25, Math.max(.12, down.el + dy*.006)); }
+    } else canvas.classList.toggle('hovering', hit(e) >= 0);
+  });
+  const end = e=>{ if (down && !down.moved && e.type==='pointerup'){ const i = hit(e); if (i>=0){ auto = false; select(i); } } down = null; canvas.classList.remove('dragging'); };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('keydown', e=>{ const k = e.key; if (k==='ArrowLeft') az += .12; else if (k==='ArrowRight') az -= .12; else if (k==='ArrowUp') el = Math.min(1.25, el+.08); else if (k==='ArrowDown') el = Math.max(.12, el-.08); else return; e.preventDefault(); auto = false; });
+  layerListeners.push(applyTheme);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+  new MutationObserver(applyTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  const v = new THREE.Vector3(), project = (x,y,z) => { v.set(x,y,z).project(camera); return [(v.x+1)/2*W, (1-v.y)/2*H]; };
+  const deg = r => Math.round(((r*180/Math.PI)%360+360)%360);
+  function frame(){
+    spread += (targetSpread - spread) * (reduce ? 1 : .06); if (auto) az += .0016;
+    const N = groups.length, total = (N-1)*spread;
+    groups.forEach((g,i)=>{ g.position.y = (N-1-i)*spread - total/2; });
+    axes.forEach(l=>{ l.scale.y = total + TH; l.position.y = -total/2 - TH/2; l.computeLineDistances(); });
+    const dist = 31 + (W/H < 1 ? 14 : 0) + spread*2.2 + Math.max(0, N-5)*2.5;
+    camera.position.set(Math.sin(az)*Math.cos(el)*dist, Math.sin(el)*dist, Math.cos(az)*Math.cos(el)*dist); camera.lookAt(0,0,0);
+    renderer.render(scene, camera);
+    groups.forEach((g,i)=>{
+      const y = g.position.y + TH/2; let best = null;
+      [[-S/2,-S/2],[S/2,-S/2],[S/2,S/2],[-S/2,S/2]].forEach(([x,z])=>{ const p = project(x,y,z); if (!best || p[0] > best[0]) best = p; });
+      const lab = labelEls[i], L = leaderEls[i]; if (!lab) return;
+      const lw = lab.offsetWidth || 140; let lx = best[0] + 34; if (lx + lw > W - 12) lx = W - 12 - lw;
+      lab.style.transform = `translate(${lx}px, ${best[1]-18}px)`; lab.classList.toggle('on', i===current);
+      L.ln.setAttribute('x1', best[0]+4); L.ln.setAttribute('y1', best[1]); L.ln.setAttribute('x2', lx-4); L.ln.setAttribute('y2', best[1]);
+      L.dot.setAttribute('cx', best[0]+4); L.dot.setAttribute('cy', best[1]); L.g.classList.toggle('on', i===current); L.g.style.display = (lx - best[0] > 14) ? '' : 'none';
+    });
+    $('readout').textContent = `Azimuth ${deg(az)}°   Elevation ${deg(el)}°   Explode ${spread.toFixed(2)}`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return { build, explode };
+})();
+if (!View){ $('no3d').style.display = 'grid'; $('gl').style.display = 'none'; }
+
+/* ---------- sections ---------- */
+function show(id, on){ $(id).hidden = !on; return on; }
+
+function renderReadiness(){
+  const R = C.readiness; if (!show('sec-readiness', !!(R && R.items && R.items.length))) return;
+  setFields($('sec-readiness'), R, {title:'Investor readiness', intro:'How a pre-seed investor would score the company today, on the evidence above. Four bars is investable on that point; one is a gap to close before raising.'});
+  const box = $('ready'); box.innerHTML = '';
+  R.items.forEach(it=>{ const d = make('div'), top = make('div','top'), pips = make('span','pips'); pips.setAttribute('role','img'); pips.setAttribute('aria-label', `${it.score} out of 4`);
+    for (let i=0;i<4;i++) pips.append(make('i', i<it.score ? 'on' : '')); top.append(document.createTextNode(it.label), pips); d.append(top, make('p',null,it.note||'')); box.append(d); });
+}
+function renderComps(){
+  const X = C.comps; if (!show('sec-comps', !!(X && X.rows && X.rows.length))) return;
+  setFields($('sec-comps'), X, {title:'Comparables', intro:'Value divided by revenue, on the same basis for each company.'});
+  const tb = $('comps'), head = $('comps-head'); tb.innerHTML = ''; head.innerHTML = '';
+  const extra = X.columns || [], showMult = X.rows.some(r=>r.value && r.revenue);
+  const cols = ['Company','Value','Revenue','Growth','Margin', ...extra.map(c=>c.label)]; if (showMult) cols.push('Value ÷ revenue');
+  cols.forEach(c=>{ const th = make('th', null, c); th.scope = 'col'; head.append(th); });
+  const bnc = (v, c) => { const save = C.currency; if (c) C.currency = c; const s = bn(v); C.currency = save; return s; };
+  const mults = X.rows.map(r=>(r.value && r.revenue) ? r.value/r.revenue : null), maxLog = Math.log10(Math.max(10, ...mults.filter(Boolean))*1.2);
+  X.rows.forEach((r,k)=>{
+    const tr = make('tr', r.focus ? 'focus' : ''); const td0 = make('td'); td0.append(make('b',null,r.name), make('small',null,r.sub||''));
+    const sm = make('small'); if (r.tag) sm.append(tagEl(r.tag)); if (srcKeys(r.src).length){ sm.append(document.createTextNode(' ')); srcLinks(r.src, sm, ', '); } td0.append(sm); tr.append(td0);
+    const td1 = make('td'); td1.append(document.createTextNode(r.value ? bnc(r.value, r.currency) : 'Not public'), make('small',null,r.valueDate||'')); tr.append(td1);
+    tr.append(make('td',null, r.revenue ? bnc(r.revenue, r.currency) : 'n/a'), make('td',null,r.growth||'n/a'));
+    const td4 = make('td'); td4.append(document.createTextNode(r.margin||'n/a')); if (r.note) td4.append(make('small',null,r.note)); tr.append(td4);
+    extra.forEach(c=>tr.append(make('td',null,(r.metrics && r.metrics[c.key]) || 'n/a')));
+    if (showMult){ const m = mults[k], td5 = make('td');
+      if (m){ const bar = make('div','multbar'), i = make('i'); i.style.width = `${Math.max(4, Math.max(0,Math.log10(m))/maxLog*150)}px`; bar.append(i, make('b',null,`${m.toFixed(1)}×`)); td5.append(bar); } else td5.textContent = 'n/a';
+      tr.append(td5); }
+    tb.append(tr);
+  });
+}
+function renderRivals(){
+  const X = C.rivals; if (!show('sec-rivals', !!(X && X.rows && X.rows.length))) return;
+  setFields($('sec-rivals'), X, {title:'Competitors', intro:'What a customer could use instead today.'});
+  const tb = $('rivals'); tb.innerHTML = ''; const maxP = Math.max(1, ...X.rows.map(r=>r.priceNum||0));
+  X.rows.forEach(r=>{
+    const tr = make('tr', r.isSubject ? 'plan' : ''); const td0 = make('td'); td0.append(make('b',null,r.name));
+    const sm = make('small'); sm.append(tagEl(r.tag||'u')); if (srcKeys(r.src).length){ sm.append(document.createTextNode(' ')); srcLinks(r.src, sm, ', '); } td0.append(sm); tr.append(td0);
+    const td1 = make('td'), bar = make('div','multbar'), i = make('i'); i.style.width = `${Math.max(3,(r.priceNum||0)/maxP*120)}px`; bar.append(i, make('b',null,r.price)); td1.append(bar); tr.append(td1);
+    tr.append(make('td','l',r.freeRoute||''), make('td','l',r.builtFor||''), make('td','l',r.note||'')); tb.append(tr);
+  });
+}
+
+let returnsBound = false;
+function renderReturns(){
+  const R = C.returns; if (!show('sec-returns', !!R)) return;
+  setFields($('sec-returns'), R, {title:'What has to be true', intro:'Returns for an investor buying in at the latest round.', caveat:'Ignores preferences, fees and illiquidity. Scenarios are illustrative, not forecasts.'});
+  const yIn = $('y'); yIn.min = Math.ceil(R.entryDate)+1; yIn.max = Math.ceil(R.entryDate)+10;
+  $('r-proj-l').textContent = R.projection ? `Implied ${R.baseYear+1} revenue` : `Implied ${R.baseYear+1} revenue`;
+  $('l-d').textContent = (R.labels && R.labels.dilution) || 'Dilution before exit';
+  const P = R.presets.base; $('g').value = P.growth; yIn.value = P.exitYear; $('m').value = P.multiple; $('d').value = P.dilution;
+  if (!returnsBound){ returnsBound = true; ['g','y','m','d'].forEach(id=>$(id).addEventListener('input', calcReturns));
+    document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{ const s = C.returns.presets[b.dataset.s]; if (!s) return; $('g').value=s.growth; $('y').value=s.exitYear; $('m').value=s.multiple; $('d').value=s.dilution; calcReturns(); })); }
+  document.querySelectorAll('[data-s]').forEach(b=>b.hidden = !R.presets[b.dataset.s]);
+  calcReturns();
+}
+function calcReturns(){
+  const R = C.returns; const g = +$('g').value/100, y = +$('y').value, m = +$('m').value, d = +$('d').value/100;
+  $('g-out').textContent = `${Math.round(g*100)}%`; $('y-out').textContent = y; $('m-out').textContent = `${m}×`; $('d-out').textContent = `${Math.round(d*100)}%`;
+  const rev = R.baseRevenue*Math.pow(1+g, y-R.baseYear), ev = rev*m, moic = ev*(1-d)/R.entryValue, hold = y - R.entryDate;
+  const irr = Math.pow(moic, 1/hold) - 1, pct = Math.round(irr*100);
+  $('r-irr').textContent = `${pct>0?'+':''}${pct}%`; $('r-irr').classList.toggle('neg', irr<0);
+  $('r-verdict').textContent = irr < 0 ? `Investors at ${bn(R.entryValue)} lose money.` : irr < .10 ? 'About what an index fund would return.' : irr < .25 ? 'A solid return, but below what venture funds target.' : 'A venture-scale return, if all of it happens.';
+  $('r-moic').textContent = `${moic.toFixed(2)}×`; $('r-rev').textContent = bn(rev); $('r-ev').textContent = bn(ev);
+  $('r-proj').textContent = bn(R.baseRevenue*(1+g)) + (R.projection ? ` vs ${R.projection.label}` : '');
+  $('r-be').textContent = `${Math.round((Math.pow(R.entryValue/(m*(1-d))/R.baseRevenue, 1/(y-R.baseYear)) - 1)*100)}% a year`;
+  $('r-hold').textContent = `${hold.toFixed(1)} years`;
+  document.querySelectorAll('[data-s]').forEach(b=>{ const s = R.presets[b.dataset.s]; b.setAttribute('aria-pressed', !!s && s.growth===Math.round(g*100) && s.exitYear===y && s.multiple===m && s.dilution===Math.round(d*100)); });
+}
+
+const UKEYS = ['price','churn','cac','capex','gm','adds','grow','burn','cash'];
+function simulate(p, months=36){
+  const c = Math.max(.001, p.churn/100), gm = p.gm/100, up = Math.max(1, (p.cac||0) + (p.capex||0)); let cash = p.cash*1000, cust = 0, runway = null; const out = [];
+  for (let t=1; t<=months; t++){ const adds = p.adds*Math.pow(1+p.grow/100, t-1); cust = cust*(1-c) + adds; const mrr = cust*p.price; cash += mrr*gm - p.burn*1000 - adds*up; out.push({t, cash, mrr, cust, adds}); if (runway===null && cash < 0) runway = t; }
+  const life = 1/c, ltv = p.price*gm*life, at = runway ? out[runway-1] : out[months-1];
+  return {series:out, runway, ltv, ltvcac:ltv/up, payback:up/(p.price*gm), life, custAt:at.cust, mrrAt:at.mrr, be:(p.burn*1000)/(p.price*gm), ceiling:at.adds/c};
+}
+let unitBound = false;
+function renderUnit(){
+  const U = C.unit; if (!show('sec-unit', !!U)) return;
+  setFields($('sec-unit'), U, {title:'Unit economics and runway', intro:'A month-by-month model from launch. Start from the founder’s plan, then switch to benchmark-adjusted inputs.', caveat:'Acquisition spend is new customers × CAC, on top of fixed burn. No tax or further raises. A planning tool, not a forecast.'});
+  const P = U.plan, B = U.bench || U.plan, mx = (k, f, floor) => Math.max(floor, Math.ceil(Math.max(P[k]||0, B[k]||0) * f));
+  const hasCapex = (P.capex||0) > 0 || (B.capex||0) > 0; $('c-capex').hidden = !hasCapex;
+  const ranges = {price:[1, mx('price',3,30)], cac:[0, mx('cac',2,400)], capex:[0, mx('capex',2,1000)], adds:[1, mx('adds',4,200)], burn:[2, mx('burn',3,60)], cash:[50, mx('cash',4,1500)]};
+  for (const k in ranges){ $('u-'+k).min = ranges[k][0]; $('u-'+k).max = ranges[k][1]; }
+  const unitN = U.unitLabel || 'customer', UnitN = unitN.charAt(0).toUpperCase() + unitN.slice(1);
+  $('l-price').textContent = `Price per ${unitN} a month`; $('l-cac').textContent = `Cost to acquire a ${unitN}`; $('l-capex').textContent = `Upfront cost per new ${unitN}`;
+  $('l-adds').textContent = `New ${unitN}s in month 1`; $('l-cust').textContent = `${UnitN}s at cash-out`; $('l-be').textContent = `${UnitN}s to cover fixed burn`;
+  $('l-ltvcac').textContent = hasCapex ? 'Lifetime value ÷ (CAC + upfront)' : 'Lifetime value ÷ CAC'; $('l-pay').textContent = hasCapex ? 'Payback on CAC + upfront' : 'CAC payback';
+  UKEYS.forEach(k=>$('u-'+k).value = P[k] || 0);
+  document.querySelector('[data-u="bench"]').hidden = !U.bench;
+  if (!unitBound){ unitBound = true; UKEYS.forEach(k=>$('u-'+k).addEventListener('input', runUnit));
+    document.querySelectorAll('[data-u]').forEach(b=>b.addEventListener('click',()=>{ const S2 = b.dataset.u==='plan' ? C.unit.plan : C.unit.bench; if (!S2) return; UKEYS.forEach(k=>$('u-'+k).value = S2[k] || 0); runUnit(); })); }
+  runUnit();
+}
+function runUnit(){
+  const U = C.unit, c = cur(), p = {}; UKEYS.forEach(k=>p[k] = +$('u-'+k).value);
+  const fmt = {price:v=>`${c}${v}`, churn:v=>`${v}%`, cac:v=>`${c}${v}`, capex:v=>`${c}${v}`, gm:v=>`${v}%`, adds:v=>v, grow:v=>`${v}%`, burn:v=>`${c}${v}k`, cash:v=>`${c}${v}k`};
+  UKEYS.forEach(k=>$(`u-${k}-out`).textContent = fmt[k](p[k]));
+  const r = simulate(p);
+  $('u-run').textContent = r.runway ? `${r.runway} months` : '36+ months'; $('u-run').classList.toggle('neg', !!r.runway && r.runway < 15);
+  const arr = r.mrrAt*12, seedBar = (U.seedArr || 250000);
+  $('u-verdict').textContent = !r.runway ? 'Cash lasts the full three years at these inputs.' : arr >= seedBar ? `Cash runs out in month ${r.runway}, with roughly ${money(arr)} of annual revenue to raise the next round on.` : `Cash runs out in month ${r.runway} with only ${money(arr)} of annual revenue, likely too little for the next round.`;
+  $('u-ltvcac').textContent = `${r.ltvcac.toFixed(1)}×`; $('kv-ltvcac').className = r.ltvcac >= 3 ? 'good' : r.ltvcac < 1.5 ? 'bad' : '';
+  $('u-ltv').textContent = money(r.ltv); $('u-pay').textContent = `${r.payback.toFixed(1)} months`; $('kv-pay').className = r.payback <= 12 ? 'good' : r.payback > 18 ? 'bad' : '';
+  $('u-life').textContent = `${Math.round(r.life)} months`; $('u-cust').textContent = Math.round(r.custAt).toLocaleString('en-GB');
+  $('u-mrr').textContent = money(r.mrrAt); $('u-be').textContent = Math.round(r.be).toLocaleString('en-GB'); $('u-ceil').textContent = Math.round(r.ceiling).toLocaleString('en-GB');
+  const same = S2 => S2 && UKEYS.every(k=>p[k]===(S2[k]||0));
+  document.querySelector('[data-u="plan"]').setAttribute('aria-pressed', same(U.plan)); document.querySelector('[data-u="bench"]').setAttribute('aria-pressed', same(U.bench));
+  const ch = $('u-chart'); ch.innerHTML = ''; const X0=58, X1=584, Y0=14, Y1=196, s = r.series;
+  const cmax = Math.max(p.cash*1000, ...s.map(d=>d.cash)), cmin = Math.min(0, ...s.map(d=>d.cash)), mmax = Math.max(1000, ...s.map(d=>d.mrr));
+  const xs = t => X0 + (t-1)/(s.length-1)*(X1-X0), yc = v => Y1 - (v-cmin)/(cmax-cmin)*(Y1-Y0), ym = v => Y1 - v/mmax*(Y1-Y0);
+  for (let i=0;i<=4;i++){ const v = cmin + (cmax-cmin)*i/4; sv('line',{x1:X0,x2:X1,y1:yc(v),y2:yc(v),class:'gridline'},ch); sv('text',{x:X0-8,y:yc(v)+4,'text-anchor':'end',class:'axis-label'},ch).textContent = money(v); sv('text',{x:X1+8,y:Y1-(Y1-Y0)*i/4+4,class:'axis-label'},ch).textContent = money(mmax*i/4); }
+  if (cmin < 0) sv('line',{x1:X0,x2:X1,y1:yc(0),y2:yc(0),class:'zero'},ch);
+  [1,6,12,18,24,30,36].forEach(t=>sv('text',{x:xs(t),y:Y1+18,'text-anchor':'middle',class:'axis-label'},ch).textContent = `M${t}`);
+  sv('polyline',{points:s.map(d=>`${xs(d.t)},${yc(d.cash)}`).join(' '),class:'series-val'},ch); sv('polyline',{points:s.map(d=>`${xs(d.t)},${ym(d.mrr)}`).join(' '),class:'series-rev'},ch);
+  if (r.runway){ const x = xs(r.runway); sv('line',{x1:x,x2:x,y1:Y0,y2:Y1,class:'zero'},ch); sv('text',{x: r.runway > 28 ? x-6 : x+6, y:Y0+12, 'text-anchor': r.runway > 28 ? 'end':'start', class:'pt-label bad'},ch).textContent = `Cash out, month ${r.runway}`; }
+}
+function renderTimeline(){
+  const T = C.timeline; if (!show('sec-timeline', !!T)) return;
+  setFields($('sec-timeline'), T, {title:'Valuation against revenue', intro:'Log scale, so equal steps mean equal multiples.'});
+  const ch = $('chart'); ch.innerHTML = ''; const pts = [...(T.valuation||[]), ...(T.revenue||[]), ...(T.projection||[])];
+  const xMin = Math.floor(Math.min(...pts.map(p=>p.x))), xMax = Math.max(...pts.map(p=>p.x)) + .3;
+  const vMin = Math.min(...pts.map(p=>p.v)), vMax = Math.max(...pts.map(p=>p.v));
+  const YMIN = Math.log10(vMin/1.8), YMAX = Math.log10(vMax*1.6), X0=70, X1=820, CY0=30, CY1=330;
+  const xs = x => X0 + (x-xMin)/(xMax-xMin)*(X1-X0), ys = v => CY0 + (YMAX-Math.log10(v))/(YMAX-YMIN)*(CY1-CY0);
+  const ticks = []; for (let e = Math.floor(YMIN); e <= Math.ceil(YMAX); e++) [1,2,5].forEach(m=>{ const v = m*Math.pow(10,e); if (Math.log10(v) >= YMIN && Math.log10(v) <= YMAX) ticks.push(v); });
+  const fmtB = v => `${cur()}${v >= 1 ? +v.toFixed(v<10?1:0) : +v.toFixed(2)}${T.unit || 'B'}`;
+  ticks.forEach(v=>{ sv('line',{x1:X0,x2:X1,y1:ys(v),y2:ys(v),class:'gridline'},ch); sv('text',{x:X0-10,y:ys(v)+4,'text-anchor':'end',class:'axis-label'},ch).textContent = fmtB(v); });
+  for (let yr=xMin; yr<=Math.floor(xMax); yr++) sv('text',{x:xs(yr),y:CY1+24,'text-anchor':'middle',class:'axis-label'},ch).textContent = yr;
+  const pl = (arr,cls)=>arr && arr.length && sv('polyline',{points:arr.map(p=>`${xs(p.x)},${ys(p.v)}`).join(' '),class:cls},ch);
+  pl(T.valuation,'series-val'); pl(T.revenue,'series-rev');
+  if (T.projection && T.projection.length && T.revenue && T.revenue.length) pl([T.revenue[T.revenue.length-1], ...T.projection],'series-proj');
+  $('proj-key').hidden = !(T.projection && T.projection.length);
+  (T.valuation||[]).forEach(p=>{ sv('circle',{cx:xs(p.x),cy:ys(p.v),r:5,class:'pt-val'},ch); sv('text',{x:xs(p.x)-10,y:ys(p.v)-10,'text-anchor':'end',class:'pt-label'},ch).textContent = p.label || fmtB(p.v); });
+  (T.revenue||[]).forEach(p=>{ sv('circle',{cx:xs(p.x),cy:ys(p.v),r:5,class:'pt-rev'},ch); sv('text',{x:xs(p.x)+10,y:ys(p.v)+20,class:'pt-label rev'},ch).textContent = p.label || fmtB(p.v); });
+  (T.projection||[]).forEach(p=>{ sv('text',{x:xs(p.x)-4,y:ys(p.v)+22,'text-anchor':'end',class:'pt-label rev'},ch).textContent = p.label || fmtB(p.v); });
+  if (T.annotation){ const a = T.annotation; sv('line',{x1:xs(a.x),x2:xs(a.x),y1:ys(a.top),y2:ys(a.bottom),class:'dim','stroke-dasharray':'2 3'},ch); sv('text',{x:xs(a.x)-8,y:ys(Math.sqrt(a.top*a.bottom)),'text-anchor':'end',class:'axis-label'},ch).textContent = a.text; }
+}
+function renderCases(){
+  const X = C.cases; if (!show('sec-cases', !!(X && (X.bull||X.bear)))) return;
+  setFields($('sec-cases'), X, {title:'Bull case and bear case', intro:'The arguments an investment committee would weigh, each tagged by how firm the evidence is.'});
+  [['bull',X.bull||[]],['bear',X.bear||[]]].forEach(([id,arr])=>{ const ul = $(id); ul.innerHTML = ''; arr.forEach(c=>{ const li = make('li'), h4 = make('h4'); h4.append(document.createTextNode(c.title), tagEl(c.tag)); li.append(h4, make('p',null,c.text)); ul.append(li); }); });
+}
+function renderRisks(){
+  const X = C.risks; if (!show('sec-risks', !!(X && X.items && X.items.length))) return;
+  setFields($('sec-risks'), X, {title:'Riskiest assumptions, and how to test each', intro:'Ordered by how much of the plan collapses if the assumption is wrong.'});
+  const ol = $('risks'); ol.innerHTML = '';
+  X.items.forEach(r=>{ const li = make('li'), d = make('div'), h4 = make('h4'); h4.append(document.createTextNode(r.title), tagEl(r.tag)); d.append(h4, make('p',null,r.text)); li.append(d);
+    if (r.test){ const ts = make('div','test'); ts.append(make('b',null,'Test it'), document.createTextNode(r.test)); li.append(ts); } ol.append(li); });
+}
+function renderMethod(){
+  const counts = {}; let n = 0;
+  const tally = t => { counts[t] = (counts[t]||0) + 1; n++; };
+  (C.sheet||[]).forEach(g=>g.rows.forEach(r=>tally(r.tag))); (C.layers||[]).forEach(l=>l.facts.forEach(f=>tally(f.tag)));
+  const mix = $('mix'), key = $('mix-key'); mix.innerHTML = ''; key.innerHTML = '';
+  const cs = getComputedStyle(document.documentElement);
+  TAG_ORDER.filter(t=>counts[t]).forEach(t=>{ const i = make('i'); i.style.width = `${counts[t]/n*100}%`; i.style.background = `var(${TAG_VAR[t]})`; i.title = `${TAGS[t]}: ${counts[t]}`; mix.append(i);
+    const s = make('span'); s.append(make('span','dot t-'+t), document.createTextNode(`${TAGS[t]} ${Math.round(counts[t]/n*100)}%`)); key.append(s); });
+  mix.setAttribute('aria-label', TAG_ORDER.filter(t=>counts[t]).map(t=>`${TAGS[t]} ${Math.round(counts[t]/n*100)}%`).join(', '));
+  const ms = $('mstats'); ms.innerHTML = '';
+  const stat = (b, s) => { const d = make('div'); d.append(make('b',null,b), make('span',null,s)); ms.append(d); };
+  stat(n, 'tagged claims'); stat(Object.keys(C.sources||{}).length, 'sources'); stat(C.researched || '', 'researched');
+  const qa = $('qa'); qa.innerHTML = ''; qa.hidden = !(C.interview && C.interview.length);
+  (C.interview||[]).forEach(x=>{ const d = make('div'); d.append(make('dt',null,x.q), make('dd',null,x.a)); qa.append(d); });
+  const gl = $('gaps'); gl.innerHTML = ''; (C.gaps && C.gaps.length ? C.gaps : ['Nothing recorded.']).forEach(g=>gl.append(make('li',null,g)));
+}
+function renderSources(){ const ul = $('sources'); ul.innerHTML = ''; Object.values(C.sources||{}).forEach(S2=>{ const li = make('li'); li.append(srcLink(S2), document.createTextNode(`, ${S2.date}. ${S2.what||''}${S2.what?'.':''}`)); ul.append(li); }); }
+
+function render(){
+  const key = location.hash.replace('#','');
+  C = ALL.find(d=>d.key===key) || ALL[0];
+  document.body.dataset.mode = C.mode;
+  renderHeader(); renderLegend(); renderSheet();
+  renderReadiness(); renderComps(); renderRivals(); renderReturns(); renderUnit(); renderTimeline(); renderCases(); renderRisks(); renderMethod(); renderSources();
+  current = 0; if (View){ View.build(C.layers); View.explode(); } select(0);
+}
+window.addEventListener('hashchange', render);
+render();
+})();
+
+</script>
+</body>
+</html>

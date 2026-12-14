@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "key": "duolingo",
+  "name": "Duolingo",
+  "mode": "established",
+  "switchLabel": "Public, mid-cap",
+  "researched": "14 Dec 2026",
+  "currency": "$",
+  "lede": "A free app that makes learning feel like a game, paid for by the 13 million people who subscribe. In 2026 it chose user growth over monetisation; the question is whether those users turn into revenue before the market loses patience.",
+  "stamp": {
+    "title": "Duolingo, Inc. (NASDAQ: DUOL)",
+    "body": "Public since 2021. Pittsburgh. About 900 staff. Researched 14 Dec 2026."
+  },
+  "note": null,
+  "sources": {
+    "q3": {
+      "name": "Duolingo Q3 2026 shareholder letter",
+      "date": "Nov 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26share.htm",
+      "what": "Q3 revenue, EBITDA, cash, buyback"
+    },
+    "q3pr": {
+      "name": "Duolingo Q3 2026 press release",
+      "date": "Nov 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26xpres.htm",
+      "what": "CEO strategy statement"
+    },
+    "zacks": {
+      "name": "Zacks",
+      "date": "Nov 2026",
+      "url": "https://zacks.com/stock/news/3026122/duol-q3-earnings-miss-estimates-revenues-beat-shares-rise-25-3",
+      "what": "DAUs, full-year guidance, share reaction"
+    },
+    "qtr": {
+      "name": "Quartr Q3 2026 summary",
+      "date": "Nov 2026",
+      "url": "https://quartr.com/events/duolingo-inc-duol-q3-2026_3P0xhxPR",
+      "what": "Paid subscribers, guidance, expenses"
+    },
+    "ew": {
+      "name": "Earnings Whispers via Finviz",
+      "date": "Nov 2026",
+      "url": "https://finviz.com/news/415042/duolingos-user-surge-clears-the-whisper-but-paid-subscribers-and-q4-profits-still-trail-the-dau-story",
+      "what": "Chess DAUs, gross margin, no 2027 guidance"
+    },
+    "call": {
+      "name": "Q3 2026 earnings call transcript",
+      "date": "Nov 2026",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/11/04/duolingo-duol-q3-2026-earnings-call-transcript/",
+      "what": "Q4 guidance, gross margin outlook"
+    },
+    "fc": {
+      "name": "Fast Company",
+      "date": "Feb 2026",
+      "url": "https://fastcompany.com/91499936",
+      "what": "Full-year 2025 revenue, bookings, 2026 guidance"
+    },
+    "pro": {
+      "name": "Proactive Investors",
+      "date": "Feb 2026",
+      "url": "https://finance.yahoo.com/news/duolingo-shares-drop-sharply-guidance-160900927.html",
+      "what": "MAUs, guidance miss"
+    },
+    "fy25": {
+      "name": "Duolingo FY2025 results release",
+      "date": "Feb 2026",
+      "url": "https://duolingo.gcs-web.com/news-releases/news-release-details/duolingo-reports-fourth-quarter-and-full-year-2025-results",
+      "what": "$400M buyback, 100M DAU goal"
+    },
+    "mc": {
+      "name": "Kalshi stock page",
+      "date": "9 Dec 2026",
+      "url": "https://kalshi.com/stocks/duol",
+      "what": "Market cap, enterprise value, 52-week range"
+    },
+    "mcf": {
+      "name": "The Motley Fool",
+      "date": "Dec 2026",
+      "url": "https://www.fool.com/quote/nasdaq/duol/",
+      "what": "Market cap, headcount"
+    },
+    "sa": {
+      "name": "Stock Analysis",
+      "date": "Dec 2026",
+      "url": "https://stockanalysis.com/stocks/DUOL/",
+      "what": "Securities class action notices"
+    },
+    "mtch": {
+      "name": "Match Group FY2025 results",
+      "date": "Feb 2026",
+      "url": "https://ir.mtch.com/investor-relations/news-events/news-events/news-details/2026/Match-Group-Announces-Fourth-Quarter-and-Full-Year-Results",
+      "what": "Revenue, payers"
+    },
+    "mtchmc": {
+      "name": "Boardroom Alpha",
+      "date": "2026, undated",
+      "url": "https://www.boardroomalpha.com/sec/mtch-10-k-2026-02-26-0000891103-26-000025",
+      "what": "Match Group market cap"
+    }
+  },
+  "sheet": [
+    {
+      "title": "Valuation",
+      "subtitle": "as of 9 Dec 2026",
+      "rows": [
+        {
+          "label": "Market cap",
+          "value": "~$7.6B",
+          "tag": "v",
+          "src": [
+            "mc",
+            "mcf"
+          ]
+        },
+        {
+          "label": "Enterprise value",
+          "value": "~$6.3B",
+          "tag": "u",
+          "src": "mc"
+        },
+        {
+          "label": "Market cap ÷ 2025 revenue",
+          "value": "7.4×",
+          "tag": "v",
+          "src": [
+            "mc",
+            "fc"
+          ]
+        },
+        {
+          "label": "52-week range",
+          "value": "$88 to $213",
+          "tag": "u",
+          "src": "mc"
+        },
+        {
+          "label": "Cash and short-term investments",
+          "value": "$1.4B",
+          "tag": "v",
+          "src": "q3"
+        },
+        {
+          "label": "Buyback authorised",
+          "value": "$400M",
+          "tag": "v",
+          "src": "fy25"
+        }
+      ]
+    },
+    {
+      "title": "Financials",
+      "subtitle": "company-reported",
+      "rows": [
+        {
+          "label": "2025 revenue",
+          "value": "$1.03B",
+          "tag": "v",
+          "src": "fc"
+        },
+        {
+          "label": "2025 bookings",
+          "value": "$1.15B, +33%",
+          "tag": "v",
+          "src": "fc"
+        },
+        {
+          "label": "2026 revenue guidance",
+          "value": "~$1.22B, +18%",
+          "tag": "v",
+          "src": "zacks"
+        },
+        {
+          "label": "2026 bookings guidance",
+          "value": "+12%",
+          "tag": "v",
+          "src": "qtr"
+        },
+        {
+          "label": "Q3 2026 revenue",
+          "value": "$309M, +14%",
+          "tag": "v",
+          "src": "q3"
+        },
+        {
+          "label": "Q3 adjusted EBITDA margin",
+          "value": "25.5%",
+          "tag": "v",
+          "src": "q3"
+        },
+        {
+          "label": "Q3 gross margin",
+          "value": "72%",
+          "tag": "v",
+          "src": "call"
+        }
+      ]
+    },
+    {
+      "title": "Users",
+      "subtitle": "Q3 2026 unless noted",
+      "rows": [
+        {
+          "label": "Daily active users",
+          "value": "64.9M, +29%",
+          "tag": "v",
+          "src": "zacks"
+        },
+        {
+          "label": "Paid subscribers",
+          "value": "13.1M, +14%",
+          "tag": "v",
+          "src": "qtr"
+        },
+        {
+          "label": "Monthly active users",
+          "value": "133.1M (Q4 2025)",
+          "tag": "v",
+          "src": "pro"
+        },
+        {
+          "label": "Chess daily users",
+          "value": "10M",
+          "tag": "v",
+          "src": "ew"
+        },
+        {
+          "label": "Medium-term DAU goal",
+          "value": "100M",
+          "tag": "v",
+          "src": "fy25"
+        },
+        {
+          "label": "Employees",
+          "value": "~900",
+          "tag": "u",
+          "src": "mcf"
+        }
+      ]
+    },
+    {
+      "title": "Watch list",
+      "subtitle": "open questions",
+      "rows": [
+        {
+          "label": "Q4 2026 EBITDA guidance",
+          "value": "~$84M, flat",
+          "tag": "v",
+          "src": "ew"
+        },
+        {
+          "label": "2027 guidance",
+          "value": "None given",
+          "tag": "v",
+          "src": "ew"
+        },
+        {
+          "label": "Securities class action",
+          "value": "Filed, 2026",
+          "tag": "v",
+          "src": "sa"
+        },
+        {
+          "label": "Q4 gross margin outlook",
+          "value": "Down ~1 pt",
+          "tag": "v",
+          "src": "call"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Learners",
+      "kind": "customers",
+      "status": "built",
+      "role": "The free audience: tens of millions of daily users, most of whom never pay.",
+      "callout": "64.9M daily users",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Daily active users grew 29% to 64.9M in Q3 2026, the second quarter of acceleration in a row.",
+          "src": "zacks"
+        },
+        {
+          "tag": "v",
+          "text": "Monthly active users were 133.1M at the end of 2025.",
+          "src": "pro"
+        },
+        {
+          "tag": "v",
+          "text": "Management’s medium-term goal is 100M daily users, and its long-term goal one billion learners.",
+          "src": [
+            "fy25",
+            "q3pr"
+          ]
+        },
+        {
+          "tag": "a",
+          "text": "Daily users are growing twice as fast as paid subscribers. That is the strategy working as designed, and also the risk: the audience is growing faster than the business."
+        }
+      ]
+    },
+    {
+      "name": "Subjects",
+      "kind": "products",
+      "status": "built",
+      "role": "Languages first, now chess, maths and music: more reasons to open the app every day.",
+      "callout": "Chess at 10M DAUs",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Chess reached 10M daily users, up from about 7M in Q4 2025. Management calls it under-monetised.",
+          "src": "ew"
+        },
+        {
+          "tag": "v",
+          "text": "Video Call is being rolled out to all paid subscribers, which management expects to lower gross margin slightly in Q4.",
+          "src": "call"
+        },
+        {
+          "tag": "a",
+          "text": "New subjects reuse the same habit loop (streaks, leagues, notifications) at little extra acquisition cost. Each one is a cheap option on a new market."
+        }
+      ]
+    },
+    {
+      "name": "Learning engine",
+      "kind": "software",
+      "status": "built",
+      "role": "The AI and experimentation system that writes lessons and tunes the app for retention.",
+      "callout": "Record 72% gross margin",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Q3 gross margin was a record, about 72%, helped by AI costs falling faster than expected.",
+          "src": [
+            "ew",
+            "call"
+          ]
+        },
+        {
+          "tag": "v",
+          "text": "DAU growth accelerated in 8 of the 10 largest countries in Q3, which management credits to product changes that improved retention.",
+          "src": "call"
+        },
+        {
+          "tag": "a",
+          "text": "The moat is the habit and the data on what keeps people coming back, not the content. AI makes content cheaper for everyone, including competitors."
+        }
+      ]
+    },
+    {
+      "name": "Monetisation",
+      "kind": "economics",
+      "status": "built",
+      "role": "Subscriptions do most of the earning; ads and certification exams fill in.",
+      "callout": "$270M subscriptions in Q3",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Subscription revenue grew 18% to $270M in Q3 2026, out of $309M total revenue.",
+          "src": "zacks"
+        },
+        {
+          "tag": "v",
+          "text": "Bookings are guided to grow about 12% in 2026, down from 33% in 2025.",
+          "src": [
+            "qtr",
+            "fc"
+          ]
+        },
+        {
+          "tag": "v",
+          "text": "Subscription revenue is recognised over the subscription term, so revenue growth lags bookings by a few quarters.",
+          "src": "q3"
+        },
+        {
+          "tag": "a",
+          "text": "Revenue in 2027 will look like 2026’s slower bookings. Expect the headline growth rate to dip before any re-acceleration shows."
+        }
+      ]
+    },
+    {
+      "name": "Capital and returns",
+      "kind": "capital",
+      "status": "built",
+      "role": "A profitable, cash-generating business with net cash, now buying back shares.",
+      "callout": "$1.4B cash, ~$7.6B value",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "Cash and short-term investments were $1.4B at the end of Q3 2026, and Q3 free cash flow was $75.3M.",
+          "src": "q3"
+        },
+        {
+          "tag": "v",
+          "text": "A $400M buyback was authorised in February 2026; $6.4M was used in Q3.",
+          "src": [
+            "fy25",
+            "q3"
+          ]
+        },
+        {
+          "tag": "v",
+          "text": "2025 net income of $414M was inflated by a one-time tax benefit of $222.7M.",
+          "src": [
+            "fc",
+            "zacks"
+          ]
+        },
+        {
+          "tag": "u",
+          "text": "Market cap was about $7.6B on 9 December 2026, roughly 7.4 times 2025 revenue.",
+          "src": [
+            "mc",
+            "mcf"
+          ]
+        }
+      ]
+    }
+  ],
+  "comps": {
+    "title": "Valued like a growth app, not yet like a mature one",
+    "intro": "Market cap divided by 2025 revenue. Both are consumer subscription apps; Match shows what a slow-growth one is worth.",
+    "rows": [
+      {
+        "name": "Duolingo",
+        "sub": "Learning app, NASDAQ: DUOL",
+        "value": 7.6,
+        "valueDate": "9 Dec 2026",
+        "revenue": 1.034,
+        "growth": "n/a",
+        "margin": "Profitable",
+        "note": "Q4 2025 revenue grew 35%; full-year growth not found",
+        "focus": true,
+        "src": [
+          "mc",
+          "fc"
+        ],
+        "tag": "v"
+      },
+      {
+        "name": "Match Group",
+        "sub": "Dating apps, NASDAQ: MTCH",
+        "value": 8.2,
+        "valueDate": "2026, date not shown",
+        "revenue": 3.487,
+        "growth": "0%",
+        "margin": "18% net",
+        "src": [
+          "mtch",
+          "mtchmc"
+        ],
+        "tag": "u"
+      }
+    ],
+    "analysis": "Duolingo is worth about the same as Match on less than a third of the revenue. The market is paying for growth; if bookings growth keeps slowing towards Match’s, the multiple has a long way to fall.",
+    "fine": "Duolingo’s full-year 2025 growth rate was not found in the sources used. Match’s market cap source does not show a date, so its row is unconfirmed. Spotify was left out: its revenue is in euros and no dated market cap was found."
+  },
+  "returns": {
+    "title": "What has to be true at $7.6B",
+    "intro": "Returns for someone buying shares in December 2026. Pick a scenario, then adjust each assumption.",
+    "baseRevenue": 1.034,
+    "baseYear": 2025,
+    "entryValue": 7.6,
+    "entryDate": 2026.95,
+    "projection": {
+      "value": 1.22,
+      "label": "~$1.22B guided"
+    },
+    "presets": {
+      "bear": {
+        "growth": 10,
+        "exitYear": 2030,
+        "multiple": 2.5,
+        "dilution": 2
+      },
+      "base": {
+        "growth": 18,
+        "exitYear": 2031,
+        "multiple": 5,
+        "dilution": 1
+      },
+      "bull": {
+        "growth": 25,
+        "exitYear": 2031,
+        "multiple": 8,
+        "dilution": 0
+      }
+    },
+    "hints": {
+      "growth": "2026 guidance is about 18%; base case holds it.",
+      "exitYear": "When you would sell.",
+      "multiple": "Match trades near 2.4×, Duolingo today about 7.4×.",
+      "dilution": "Stock awards minus buybacks, over the whole period."
+    },
+    "caveat": "Starts from 2025 revenue of $1.03B. Ignores dividends (there are none), taxes and the cash on the balance sheet. Illustrative, not a forecast.",
+    "labels": {
+      "dilution": "Net share issuance"
+    }
+  },
+  "cases": {
+    "bull": [
+      {
+        "title": "Users are re-accelerating",
+        "text": "Daily users grew 29% in Q3 2026, up from 23% in Q2, across most large markets.",
+        "tag": "v"
+      },
+      {
+        "title": "New subjects work",
+        "text": "Chess went from 0 to 10M daily users in about a year, and maths and music share the same habit engine.",
+        "tag": "v"
+      },
+      {
+        "title": "Profitable with a cash pile",
+        "text": "A 25% adjusted EBITDA margin, $1.4B of cash and a buyback give it room to invest through a slow patch.",
+        "tag": "v"
+      },
+      {
+        "title": "AI cuts the cost of content",
+        "text": "Record gross margin shows AI lowering costs, which matters most to whoever has the biggest audience.",
+        "tag": "a"
+      }
+    ],
+    "bear": [
+      {
+        "title": "Bookings growth is slowing",
+        "text": "Bookings are guided to grow about 12% in 2026, down from 33% in 2025, and revenue will follow with a lag.",
+        "tag": "v"
+      },
+      {
+        "title": "Users are not converting as fast",
+        "text": "Paid subscribers grew 14% while daily users grew 29%. Management chose this, but it has to be reversed eventually.",
+        "tag": "v"
+      },
+      {
+        "title": "AI tutors are free elsewhere",
+        "text": "General AI assistants can now hold a conversation in any language, which attacks the paid tier’s best feature.",
+        "tag": "a"
+      },
+      {
+        "title": "Credibility overhang",
+        "text": "A securities class action covers May 2025 to February 2026, and there is no 2027 guidance yet.",
+        "tag": "v"
+      }
+    ]
+  },
+  "gaps": [
+    "Split of subscribers and revenue between tiers (Super, Max).",
+    "AI cost per subscriber, which drives the gross-margin outlook.",
+    "Cohort retention and conversion rates over time.",
+    "A dated market cap for Match Group, and a same-currency figure for Spotify."
+  ]
+}

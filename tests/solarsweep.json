@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "key": "solarsweep",
+  "name": "SolarSweep",
+  "mode": "early",
+  "switchLabel": "Pre-revenue hardware",
+  "researched": "14 Dec 2026",
+  "currency": "£",
+  "lede": "A robot that cleans and inspects panels on UK solar farms, sold as a yearly service per megawatt. The market is growing fast; the hard question is whether panels in a rainy country get dirty enough to be worth paying to clean.",
+  "stamp": {
+    "title": "SolarSweep (test case)",
+    "body": "Pre-revenue. Prototype cleans one row. Two robotics engineers, raising £600k. Built from a founder interview plus web research, 14 Dec 2026."
+  },
+  "note": "A test case for the skill. The founder inputs come from the test prompt; the market, soiling and competitor facts are real and sourced.",
+  "sources": {
+    "pv22": {
+      "name": "pv magazine, from DESNZ data",
+      "date": "May 2026",
+      "url": "https://pv-magazine.com/2026/05/06/there-are-now-more-than-2-million-uk-solar-installations/",
+      "what": "Ground-mounted share, CfD auction, 45 GW target"
+    },
+    "spp": {
+      "name": "Solar Power Portal, from DESNZ data",
+      "date": "Oct 2026",
+      "url": "https://solarpowerportal.co.uk/solar-installations/uk-installs-record-291-000-new-solar-pv-installations-in-12-month-period",
+      "what": "23.2 GW installed, CfD farms online"
+    },
+    "eu": {
+      "name": "pv magazine on Europe soiling study",
+      "date": "Dec 2024",
+      "url": "https://www.pv-magazine.com/2024/12/11/researchers-complete-europes-first-pv-soiling-loss-assessment",
+      "what": "Soiling losses by rain-cleaning scenario"
+    },
+    "eup": {
+      "name": "Fernández Solas et al., Europe soiling maps",
+      "date": "2025",
+      "url": "https://iris.uniroma1.it/bitstream/11573/1729273/1/Fern%c3%a1ndez%20Solas_Photovoltaic_2025.pdf",
+      "what": "0.9% average loss if rain cleans fully"
+    },
+    "ss": {
+      "name": "Sunsave",
+      "date": "2026",
+      "url": "https://www.sunsave.energy/solar-panels-advice/maintenance/cleaning",
+      "what": "Little UK soiling research; lichen; UK rainfall"
+    },
+    "evo": {
+      "name": "Evo Energy",
+      "date": "2026",
+      "url": "https://evoenergy.co.uk/news-updates/how-to-clean-solar-panels-from-the-ground-a-step-by-step-guide/",
+      "what": "UK sites at low end of soiling range"
+    },
+    "sc1": {
+      "name": "Luxinnovation on SolarCleano",
+      "date": "2026",
+      "url": "https://luxinnovation.lu/news/we-are-lucky-to-have-luxinnovation’s-support”",
+      "what": "Shift to service contracts"
+    },
+    "sc2": {
+      "name": "Terrapinn exhibitor profile",
+      "date": "2026",
+      "url": "https://www.terrapinn.com/exhibition/ev-charge-live/exhibitor-solarcleano.stm",
+      "what": "SolarCleano robots in 100+ countries"
+    },
+    "esa": {
+      "name": "ESA Business Applications, PLECO",
+      "date": "2026",
+      "url": "https://business.esa.int/projects/pleco",
+      "what": "Autonomous dry cleaning plus inspection service"
+    },
+    "eco": {
+      "name": "The Cool Down",
+      "date": "2026",
+      "url": "https://www.thecooldown.com/?p=466193",
+      "what": "Ecoppia robotic cleaning service"
+    },
+    "c1": {
+      "name": "Carta, State of Pre-Seed Q2 2026",
+      "date": "Aug 2026",
+      "url": "https://carta.com/data/state-of-pre-seed-q2-2026-full-report/",
+      "what": "Average US pre-seed instrument"
+    }
+  },
+  "sheet": [
+    {
+      "title": "Company",
+      "subtitle": "founder interview",
+      "rows": [
+        {
+          "label": "Stage",
+          "value": "Prototype, one row",
+          "tag": "f"
+        },
+        {
+          "label": "Team",
+          "value": "2 robotics engineers",
+          "tag": "f"
+        },
+        {
+          "label": "Model",
+          "value": "Service, per MW a year",
+          "tag": "f"
+        },
+        {
+          "label": "Target price",
+          "value": "£1,500 per MW a year",
+          "tag": "f"
+        },
+        {
+          "label": "Raising",
+          "value": "£600k pre-seed",
+          "tag": "f"
+        },
+        {
+          "label": "Fixed burn",
+          "value": "£25k a month",
+          "tag": "f"
+        }
+      ]
+    },
+    {
+      "title": "Evidence so far",
+      "subtitle": "what exists today",
+      "rows": [
+        {
+          "label": "Trial interest",
+          "value": "2 operators, verbal",
+          "tag": "f"
+        },
+        {
+          "label": "Paying customers",
+          "value": "0",
+          "tag": "f"
+        },
+        {
+          "label": "Field hours on a farm",
+          "value": "None reported",
+          "tag": "f"
+        },
+        {
+          "label": "Acquisition cost",
+          "value": "Not known",
+          "tag": "f"
+        },
+        {
+          "label": "Gross margin",
+          "value": "Not known",
+          "tag": "f"
+        }
+      ]
+    },
+    {
+      "title": "Market",
+      "subtitle": "UK, official data",
+      "rows": [
+        {
+          "label": "UK solar installed",
+          "value": "23.2 GW, Aug 2026",
+          "tag": "v",
+          "src": "spp"
+        },
+        {
+          "label": "Ground-mounted share",
+          "value": "≥38%, ~8.4 GW",
+          "tag": "v",
+          "src": "pv22"
+        },
+        {
+          "label": "2030 government target",
+          "value": "≥45 GW",
+          "tag": "v",
+          "src": "pv22"
+        },
+        {
+          "label": "Latest CfD round",
+          "value": "4.9 GW, 157 plants",
+          "tag": "v",
+          "src": "pv22"
+        },
+        {
+          "label": "Max revenue pool at £1,500/MW",
+          "value": "~£12.6M a year",
+          "tag": "a"
+        }
+      ]
+    },
+    {
+      "title": "Does cleaning pay?",
+      "subtitle": "soiling benchmarks",
+      "rows": [
+        {
+          "label": "Europe avg loss, rain cleans fully",
+          "value": "~0.9% a year",
+          "tag": "b",
+          "src": "eup",
+          "fit": "partial",
+          "fitNote": "Europe-wide, not UK-specific"
+        },
+        {
+          "label": "Norway loss, rain cleans 10%",
+          "value": "~1.2% a year",
+          "tag": "b",
+          "src": "eu",
+          "fit": "partial",
+          "fitNote": "a wet northern climate, but not the UK"
+        },
+        {
+          "label": "UK-specific soiling research",
+          "value": "Little published",
+          "tag": "u",
+          "src": "ss"
+        },
+        {
+          "label": "Energy value of 1% yield",
+          "value": "~£600 per MW a year",
+          "tag": "a"
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Solar farm operators",
+      "kind": "customers",
+      "status": "progress",
+      "role": "Owners and O&M contractors of UK ground-mounted solar farms.",
+      "callout": "~8.4 GW ground-mounted",
+      "facts": [
+        {
+          "tag": "v",
+          "text": "The UK had 23.2 GW of solar installed in August 2026, and at least 38% of capacity (about 8.4 GW) is ground-mounted or standalone.",
+          "src": [
+            "spp",
+            "pv22"
+          ]
+        },
+        {
+          "tag": "v",
+          "text": "The government targets at least 45 GW by 2030, and the latest CfD auction secured a record 4.9 GW across 157 plants.",
+          "src": "pv22"
+        },
+        {
+          "tag": "f",
+          "text": "Two farm operators have said they would trial the robot next spring. Nothing is signed."
+        },
+        {
+          "tag": "a",
+          "text": "At £1,500 per MW a year, every UK ground-mounted farm combined is worth about £12.6M a year. That is a small ceiling for a venture-backed company unless the price, the service or the country widens."
+        }
+      ]
+    },
+    {
+      "name": "Robot",
+      "kind": "products",
+      "status": "progress",
+      "role": "An autonomous robot that cleans panel rows and collects inspection data.",
+      "callout": "Prototype, one row",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "The prototype cleans a single row. It has not been run across a working farm or through a UK winter."
+        },
+        {
+          "tag": "f",
+          "text": "The founders’ own failure cases: robots breaking in mud, and farms deciding cleaning isn’t worth it."
+        },
+        {
+          "tag": "v",
+          "text": "ESA is funding a demonstration of PLECO, an autonomous robot that combines dry cleaning with inspection data across utility-scale plants.",
+          "src": "esa"
+        },
+        {
+          "tag": "a",
+          "text": "Inspection (spotting broken panels, hot spots, vegetation) may be worth more to UK operators than cleaning. It is the feature to test first."
+        }
+      ]
+    },
+    {
+      "name": "Value delivered",
+      "kind": "economics",
+      "status": "assumed",
+      "role": "The extra electricity a cleaner panel produces, which has to exceed the price.",
+      "callout": "Price above value",
+      "facts": [
+        {
+          "tag": "b",
+          "text": "A European soiling study estimates an average annual loss of about 0.9% if rain cleans panels fully, and 5.3% if rain removes only 10% of dirt.",
+          "src": [
+            "eup",
+            "eu"
+          ],
+          "fit": "partial",
+          "fitNote": "Europe-wide average, UK not separated"
+        },
+        {
+          "tag": "u",
+          "text": "UK sites generally sit at the low end of soiling ranges because frequent rain rinses panels. There is little UK-specific research.",
+          "src": [
+            "evo",
+            "ss"
+          ]
+        },
+        {
+          "tag": "a",
+          "text": "Assuming about 1,000 MWh per MW a year and about £60 per MWh, a 1% yield gain is worth about £600 per MW. Both are rough, unverified assumptions."
+        },
+        {
+          "tag": "a",
+          "text": "On those assumptions, £1,500 per MW only pays if soiling costs a farm more than about 2.5% a year. That needs proof from real UK sites."
+        }
+      ]
+    },
+    {
+      "name": "Distribution",
+      "kind": "funnel",
+      "status": "assumed",
+      "role": "How contracts get signed: direct sales to operators, or through O&M contractors.",
+      "callout": "Untested",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "Customers today either rely on rain or hire a cleaning contractor about once a year."
+        },
+        {
+          "tag": "v",
+          "text": "SolarCleano, a Luxembourg robot maker with robots in more than 100 countries, is moving from selling hardware to selling service contracts.",
+          "src": [
+            "sc1",
+            "sc2"
+          ]
+        },
+        {
+          "tag": "a",
+          "text": "O&M contractors already have the site access and the relationships. Selling through them could be faster than selling to each operator."
+        }
+      ]
+    },
+    {
+      "name": "Team and capital",
+      "kind": "team",
+      "status": "progress",
+      "role": "Who builds it, and how far £600k goes for a hardware company.",
+      "callout": "Raising £600k",
+      "facts": [
+        {
+          "tag": "f",
+          "text": "Two robotics engineers, with no commercial or field-operations hire yet."
+        },
+        {
+          "tag": "f",
+          "text": "Raising £600k with planned fixed burn of £25k a month."
+        },
+        {
+          "tag": "a",
+          "text": "Hardware needs robots built before revenue arrives. £600k at £25k a month is about two years before any robot costs, which this plan does not yet include."
+        },
+        {
+          "tag": "b",
+          "text": "The average US pre-seed instrument was $276k in Q2 2026, so £600k is a large pre-seed for a pre-revenue hardware team.",
+          "src": "c1",
+          "fit": "poor",
+          "fitNote": "US, all sectors, software-heavy"
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "items": [
+      {
+        "label": "Problem evidence",
+        "score": 1,
+        "note": "Soiling losses in the UK may be too small to pay for. Unproven either way."
+      },
+      {
+        "label": "Why now",
+        "score": 3,
+        "note": "Utility-scale solar is growing fast, with a 45 GW target."
+      },
+      {
+        "label": "Team–market fit",
+        "score": 2,
+        "note": "Strong engineering, no commercial or solar-operations experience."
+      },
+      {
+        "label": "Traction",
+        "score": 1,
+        "note": "Two verbal trial offers, nothing signed."
+      },
+      {
+        "label": "Distribution proof",
+        "score": 0,
+        "note": "No channel tested."
+      },
+      {
+        "label": "Defensibility",
+        "score": 1,
+        "note": "Funded competitors already sell robots and services."
+      }
+    ]
+  },
+  "unit": {
+    "title": "Unit economics and runway, per megawatt",
+    "intro": "One contracted megawatt counts as one customer. The founder plan has no robot hardware cost; the benchmark-adjusted inputs add an illustrative one, which is the biggest number missing from the plan.",
+    "plan": {
+      "price": 125,
+      "churn": 1,
+      "cac": 500,
+      "gm": 60,
+      "adds": 5,
+      "grow": 15,
+      "burn": 25,
+      "cash": 600,
+      "capex": 0
+    },
+    "bench": {
+      "price": 50,
+      "churn": 2,
+      "cac": 1000,
+      "gm": 50,
+      "adds": 5,
+      "grow": 10,
+      "burn": 25,
+      "cash": 600,
+      "capex": 2000
+    },
+    "hints": {
+      "price": "£1,500 a year is £125 a month per MW.",
+      "churn": "Yearly contracts; 1% a month is about 11% a year.",
+      "cac": "Not known; a placeholder.",
+      "gm": "Not known; hardware service often runs lower than software.",
+      "adds": "Megawatts signed in the first month.",
+      "grow": "Month-on-month.",
+      "burn": "Founder input.",
+      "cash": "Founder input.",
+      "capex": "Robot hardware per MW. Founder plan has none; £2,000 is an illustrative placeholder, not researched."
+    },
+    "seedArr": 500000,
+    "caveat": "Benchmark-adjusted inputs price the service near the value of a 1% yield gain (£600 per MW a year) and add a placeholder hardware cost. No depreciation or field-service costs.",
+    "unitLabel": "MW"
+  },
+  "rivals": {
+    "title": "Robots already exist; the question is the UK",
+    "intro": "What a UK solar farm can do about dirty panels today.",
+    "rows": [
+      {
+        "name": "Do nothing (rain)",
+        "price": "Free",
+        "priceNum": 0,
+        "freeRoute": "Default",
+        "builtFor": "Wet climates",
+        "note": "The real competitor in the UK",
+        "tag": "u",
+        "src": [
+          "evo",
+          "ss"
+        ]
+      },
+      {
+        "name": "Cleaning contractor",
+        "price": "Not published",
+        "priceNum": 0,
+        "freeRoute": "None",
+        "builtFor": "Annual or ad-hoc cleans",
+        "note": "What operators use now, per the founders",
+        "tag": "f"
+      },
+      {
+        "name": "SolarCleano",
+        "price": "Not published",
+        "priceNum": 0,
+        "freeRoute": "None",
+        "builtFor": "Large farms, worldwide",
+        "note": "Shifting to service contracts",
+        "tag": "v",
+        "src": [
+          "sc1",
+          "sc2"
+        ]
+      },
+      {
+        "name": "Ecoppia",
+        "price": "Not published",
+        "priceNum": 0,
+        "freeRoute": "None",
+        "builtFor": "Desert-scale arrays",
+        "note": "Waterless robotic service",
+        "tag": "u",
+        "src": "eco"
+      },
+      {
+        "name": "PLECO (ESA demo)",
+        "price": "Not published",
+        "priceNum": 0,
+        "freeRoute": "None",
+        "builtFor": "Utility-scale plants",
+        "note": "Cleaning plus inspection",
+        "tag": "v",
+        "src": "esa"
+      },
+      {
+        "name": "SolarSweep (plan)",
+        "price": "£1,500 per MW a year",
+        "priceNum": 0,
+        "freeRoute": "None",
+        "builtFor": "UK solar farms",
+        "note": "Must beat free rain",
+        "tag": "f",
+        "isSubject": true
+      }
+    ],
+    "analysis": "In a dry country the robot competes with other robots. In the UK it competes with rain, which is free. Unless inspection data adds real value, the price has to fall below what the cleaning is worth."
+  },
+  "risks": {
+    "items": [
+      {
+        "title": "UK panels don’t get dirty enough to pay",
+        "text": "European studies put average soiling losses near 1% when rain does the cleaning, which is worth less than the planned price.",
+        "tag": "b",
+        "test": "Fit simple soiling sensors or before-and-after output logs on the two trial farms this winter. Pass mark: losses above 2.5% a year on typical sites."
+      },
+      {
+        "title": "Inspection is the real product",
+        "text": "Operators may value fault detection more than clean glass.",
+        "tag": "a",
+        "test": "Ask both operators what they pay now for inspection (drones, thermal surveys) and whether they would pay for robot data instead."
+      },
+      {
+        "title": "Robots fail in UK field conditions",
+        "text": "Mud, wet grass, lichen and uneven ground are the founders’ own named failure mode.",
+        "tag": "f",
+        "test": "Run the prototype on one full farm row for 30 days, unattended. Log failures per 100 hours."
+      },
+      {
+        "title": "The plan leaves out robot costs",
+        "text": "Hardware capex, spares and field service are not in the model, so runway and margins look better than they are.",
+        "tag": "a",
+        "test": "Cost a 1 MW deployment bottom-up: robots per MW, unit cost, lifespan, maintenance visits."
+      },
+      {
+        "title": "Funded competitors move into the UK",
+        "text": "SolarCleano already sells service contracts in many countries.",
+        "tag": "v",
+        "test": "Ask the trial operators whether any robot supplier has pitched them, and at what price."
+      }
+    ]
+  },
+  "interview": [
+    {
+      "q": "What are you building?",
+      "a": "A robot that cleans and inspects panels on UK solar farms."
+    },
+    {
+      "q": "Who is the first customer?",
+      "a": "UK solar farm operators."
+    },
+    {
+      "q": "What exists today?",
+      "a": "Prototype that cleans one row."
+    },
+    {
+      "q": "Evidence?",
+      "a": "Two operators said they would trial it next spring."
+    },
+    {
+      "q": "Price and model?",
+      "a": "Service, about £1,500 per MW a year."
+    },
+    {
+      "q": "Cost to acquire a customer?",
+      "a": "Don’t know."
+    },
+    {
+      "q": "Gross margin?",
+      "a": "Don’t know."
+    },
+    {
+      "q": "Team?",
+      "a": "Two robotics engineers."
+    },
+    {
+      "q": "Raise and burn?",
+      "a": "£600k pre-seed; about £25k a month."
+    },
+    {
+      "q": "What do customers use now?",
+      "a": "Rain, or a contractor about once a year."
+    },
+    {
+      "q": "What would make it fail?",
+      "a": "Robots breaking in mud, or farms deciding cleaning isn’t worth it."
+    }
+  ],
+  "gaps": [
+    "UK-specific soiling measurements for ground-mounted farms. This is the single most important missing number.",
+    "Prices charged by cleaning contractors and robot suppliers to UK farms.",
+    "Robot unit cost, robots needed per MW and expected lifespan.",
+    "The founders’ acquisition cost and margin estimates.",
+    "Typical UK solar yield and power price, used here as rough analysis assumptions."
+  ]
+}
